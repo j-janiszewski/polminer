@@ -8,10 +8,10 @@ version = "0.1.0"
 description = "Reproducible analysis of Polish parliament members' Twitter interactions"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["networkx>=3.0,<4.0"]
+dependencies = ["duckdb==2.0.1", "networkx>=3.0,<4.0"]
 
 [project.scripts]
-polminer-seminar-poc = "polminer.seminar_poc:main"
+polminer-data = "polminer.data_layer:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
