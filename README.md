@@ -33,7 +33,7 @@ DuckDB is pinned to 2.0.1 so collaborators use the same database format. The `.d
 
 ## Reusable transformations
 
-`polminer.transforms` provides a reusable pipeline over the DuckDB tables. `AnalysisSpec` captures date, interaction, source, account, and historical club filters. By default, both endpoints must exist in the account crosswalk, keeping the result focused on parliament accounts; set `registered_accounts_only=False` to include external accounts. `aggregate_interactions` returns weighted account-to-account ties, and `build_interaction_graph` creates a directed graph or keeps only reciprocal ties in a mutual graph. Vertices are edge endpoints by default; `include_isolates=True` adds accounts in the selected scope.
+`polminer.transforms` provides a reusable pipeline over the DuckDB tables. `AnalysisSpec` captures date, interaction, source, account, and historical club filters. By default, both endpoints must exist in the account crosswalk, keeping the result focused on parliament accounts; set `registered_accounts_only=False` to include external accounts. Accounts replying to, retweeting, or quoting themselves (mostly threads) are not ties between two accounts, so they are excluded by default; they stay in the database, and `include_self_interactions=True` brings them back. `aggregate_interactions` returns weighted account-to-account ties, and `build_interaction_graph` creates a directed graph or keeps only reciprocal ties in a mutual graph. Vertices are edge endpoints by default; `include_isolates=True` adds accounts in the selected scope.
 
 For example, the whole-parliament interaction graph can be built with:
 
@@ -55,7 +55,7 @@ with duckdb.connect("data/processed/polminer.duckdb", read_only=True) as db:
 
 Club filters use the historical roster snapshot and must not be interpreted as time-varying membership. The package is intentionally focused on transformations; visualizations can consume the graph and its node and edge attributes.
 
-The transformation layer was checked against the saved historical Lewica network using its full RDS date span, retweets and replies, and reciprocal ties. It produced 38 vertices, 229 edges, and total edge weight 3,817. With the same dates and all three interaction types, the whole-parliament network has 357 connected accounts and 9,096 directed edges (total weight 57,909); `include_isolates=True` adds the remaining 45 accounts from the crosswalk.
+The transformation layer was checked against the saved historical Lewica network using its full RDS date span, retweets and replies, and reciprocal ties. It produced 38 vertices, 229 edges, and total edge weight 3,817. With the same dates and all three interaction types, the whole-parliament network has 357 connected accounts and 8,874 directed edges (total weight 53,424); `include_isolates=True` adds the remaining 45 accounts from the crosswalk.
 
 For temporal animation, `generate_temporal_frames` creates snapshots from rolling event windows. Each interaction contributes to its directed edge while it falls within the chosen TTL, then expires. The TTL is an explicit visualization assumption, not a measured platform property. Frame dates are inclusive, and `step_days` controls playback granularity:
 
@@ -67,6 +67,16 @@ frames = generate_temporal_frames(db, spec, ttl_days=60, step_days=14)
 
 Each frame includes its date, active event count, and weighted edges with per-type counts. Keep node positions fixed while the edge snapshot changes; compare multiple TTL values before interpreting persistence.
 
+## Tests
+
+```bash
+python -m pip install -e ".[dev]"
+ruff check .
+pytest
+```
+
+Most tests build a small synthetic archive through the real data layer, so they run anywhere. `tests/test_published_numbers.py` checks the published figures against the full local database and is skipped when that database is missing, as it is in CI.
+
 ## Visualization prototypes
 
 Open [`visualization_prototypes/index.html`](visualization_prototypes/index.html) in a browser to compare a party-flow matrix, a party-colored parliament network, a community map, and a TTL-based animation. The parliament graph can reposition the filtered connected subgraph; reset restores the stable whole-network layout. Regenerate it after rebuilding the local DuckDB database with:
@@ -76,3 +86,15 @@ python visualization_prototypes/build.py
 ```
 
 The page is self-contained and uses the local database only.
+
+## Seminar demo website
+
+The focused, self-contained seminar presentation is [`site/index.html`](site/index.html). It moves from the whole Sejm interaction network to a within-club flow matrix and then into three less obvious interaction communities within Lewica. A dated case study also filters the archive around the 2020 animal-welfare bill crisis and Ardanowski’s reported possible breakaway. It runs locally in a browser without a backend or external assets.
+
+With the local DuckDB database built, regenerate the page from the repository root:
+
+```bash
+python site/build.py
+```
+
+The generated page embeds only the nodes, ties, and case-study data needed for this presentation. The broader temporal-animation experiments remain in `visualization_prototypes/`.

@@ -14,6 +14,7 @@ import networkx as nx
 
 from polminer.transforms import (
     AnalysisSpec,
+    aggregate_club_flows,
     build_interaction_graph,
     generate_temporal_frames,
     serialize_temporal_frames,
@@ -57,6 +58,12 @@ def build_payload(connection: duckdb.DuckDBPyConnection) -> dict[str, Any]:
         registered_accounts_only=True,
     )
     graph = build_interaction_graph(connection, spec)
+    account_identity = {
+        account_id: {"full_name": full_name, "handle": handle, "screen_name": screen_name}
+        for account_id, full_name, handle, screen_name in connection.execute(
+            "SELECT twitter_account_id, historical_person_name, historical_twitter_handle, screen_name FROM accounts"
+        ).fetchall()
+    }
 
     undirected = nx.Graph()
     undirected.add_nodes_from(graph.nodes(data=True))
@@ -75,6 +82,113 @@ def build_payload(connection: duckdb.DuckDBPyConnection) -> dict[str, Any]:
         for index, group in enumerate(communities)
         for account_id in group
     }
+
+    lewica_ids = sorted(
+        account_id for account_id, attrs in undirected.nodes(data=True)
+        if attrs.get("historical_club") == "Lewica"
+    )
+    lewica_subgraph = undirected.subgraph(lewica_ids)
+    lewica_graph = nx.Graph()
+    lewica_graph.add_nodes_from((account_id, undirected.nodes[account_id]) for account_id in lewica_ids)
+    lewica_graph.add_edges_from(
+        (source, target, attrs)
+        for source, target, attrs in sorted(lewica_subgraph.edges(data=True))
+    )
+    lewica_graph.remove_nodes_from(list(nx.isolates(lewica_graph)))
+    lewica_groups = nx.community.louvain_communities(lewica_graph, weight="weight", seed=17)
+    lewica_groups = sorted(lewica_groups, key=lambda group: (-len(group), min(group)))
+    lewica_community_for = {
+        account_id: f"L{index + 1}"
+        for index, group in enumerate(lewica_groups)
+        for account_id in group
+    }
+    lewica_centers = [(0.18, 0.5), (0.50, 0.5), (0.82, 0.5)]
+    lewica_positions: dict[str, tuple[float, float]] = {}
+    for index, group in enumerate(lewica_groups):
+        group_graph = lewica_graph.subgraph(group)
+        if len(group) == 1:
+            positions = {next(iter(group)): (0.0, 0.0)}
+        else:
+            positions = nx.spring_layout(group_graph, weight="weight", seed=17, iterations=160)
+        x_values = [float(position[0]) for position in positions.values()]
+        y_values = [float(position[1]) for position in positions.values()]
+        x_min, x_max = min(x_values), max(x_values)
+        y_min, y_max = min(y_values), max(y_values)
+        x_span, y_span = max(x_max - x_min, 1e-9), max(y_max - y_min, 1e-9)
+        center_x, center_y = lewica_centers[index]
+        for account_id, (x, y) in positions.items():
+            lewica_positions[account_id] = (
+                center_x + (float(x) - x_min) / x_span * 0.24 - 0.12,
+                center_y + (float(y) - y_min) / y_span * 0.56 - 0.28,
+            )
+
+    lewica_communities = [
+        {
+            "id": f"L{index + 1}",
+            "size": len(group),
+            "subparty_counts": dict(Counter(
+                graph.nodes[account_id].get("historical_subparty") or "No historical subparty"
+                for account_id in group
+            )),
+        }
+        for index, group in enumerate(lewica_groups)
+    ]
+    lewica_nodes = []
+    for account_id in sorted(lewica_graph.nodes):
+        x, y = lewica_positions[account_id]
+        lewica_nodes.append({
+            "id": account_id,
+            "name": account_identity[account_id]["full_name"] or account_identity[account_id]["screen_name"] or account_id,
+            "handle": account_identity[account_id]["handle"] or f"@{account_identity[account_id]['screen_name']}",
+            "community": lewica_community_for[account_id],
+            "x": x,
+            "y": y,
+        })
+    lewica_edges = [
+        {"source": source, "target": target, "weight": attrs["weight"]}
+        for source, target, attrs in lewica_graph.edges(data=True)
+    ]
+
+    zjednoczona_ids = sorted(
+        account_id for account_id, attrs in undirected.nodes(data=True)
+        if attrs.get("historical_club") == "Zjednoczona Prawica"
+    )
+    zjednoczona_subgraph = undirected.subgraph(zjednoczona_ids)
+    zjednoczona_graph = nx.Graph()
+    zjednoczona_graph.add_nodes_from(
+        (account_id, undirected.nodes[account_id]) for account_id in zjednoczona_ids
+    )
+    zjednoczona_graph.add_edges_from(
+        (source, target, attrs)
+        for source, target, attrs in sorted(zjednoczona_subgraph.edges(data=True))
+    )
+    zjednoczona_graph.remove_nodes_from(list(nx.isolates(zjednoczona_graph)))
+    zjednoczona_groups = nx.community.louvain_communities(
+        zjednoczona_graph, weight="weight", seed=17
+    )
+    zjednoczona_groups = sorted(zjednoczona_groups, key=lambda group: (-len(group), min(group)))
+    zjednoczona_owner = {
+        account_id: index
+        for index, group in enumerate(zjednoczona_groups)
+        for account_id in group
+    }
+    zjednoczona_summaries = [
+        {
+            "id": f"P{index + 1}",
+            "size": len(group),
+            "subparty_counts": dict(Counter(
+                graph.nodes[account_id].get("historical_subparty") or "No historical subparty"
+                for account_id in group
+            )),
+        }
+        for index, group in enumerate(zjednoczona_groups)
+    ]
+    zjednoczona_between_events: Counter[tuple[int, int]] = Counter()
+    for source, target, attrs in graph.edges(data=True):
+        if source in zjednoczona_owner and target in zjednoczona_owner:
+            source_group, target_group = zjednoczona_owner[source], zjednoczona_owner[target]
+            if source_group != target_group:
+                zjednoczona_between_events[(source_group, target_group)] += attrs["weight"]
 
     spring_positions = nx.spring_layout(undirected, weight="weight", seed=17, iterations=120)
     community_positions: dict[str, tuple[float, float]] = {}
@@ -108,11 +222,12 @@ def build_payload(connection: duckdb.DuckDBPyConnection) -> dict[str, Any]:
         club = attrs.get("historical_club") or "No historical label"
         nodes.append({
             "id": account_id,
-            "name": attrs.get("screen_name") or account_id,
             "politician_id": attrs.get("politician_id"),
             "club": club,
             "subparty": attrs.get("historical_subparty"),
             "community": community_for[account_id],
+            "handle": account_identity[account_id]["handle"] or f"@{account_identity[account_id]['screen_name']}",
+            "name": account_identity[account_id]["full_name"] or account_identity[account_id]["screen_name"] or account_id,
             "in_weight": weighted_in[account_id],
             "out_weight": weighted_out[account_id],
             "party_x": (float(x) + 1) / 2,
@@ -178,25 +293,7 @@ def build_payload(connection: duckdb.DuckDBPyConnection) -> dict[str, Any]:
                 normalized = {}
             filtered_layouts[f"{interaction_type}|{club}"] = normalized
 
-    matrix_rows = connection.execute(
-        """
-        SELECT coalesce(s.historical_club, 'No historical label') AS source_club,
-               coalesce(t.historical_club, 'No historical label') AS target_club,
-               e.interaction_type,
-               count(*) AS event_count
-        FROM interaction_events e
-        JOIN accounts s ON s.twitter_account_id = e.source_account_id
-        JOIN accounts t ON t.twitter_account_id = e.target_account_id
-        WHERE e.created_at_iso >= ? AND e.created_at_iso < ?
-          AND e.interaction_type IN ('retweet', 'reply', 'quote')
-        GROUP BY 1, 2, 3
-        """,
-        [START.isoformat(), "2020-06-29"],
-    ).fetchall()
-    flows = [
-        {"source": source, "target": target, "type": kind, "count": count}
-        for source, target, kind, count in matrix_rows
-    ]
+    flows = aggregate_club_flows(graph)
     community_summary = []
     for index, group in enumerate(communities):
         party_counts = Counter(nodes_by_id[account_id]["club"] for account_id in group)
@@ -221,6 +318,18 @@ def build_payload(connection: duckdb.DuckDBPyConnection) -> dict[str, Any]:
         "clubs": list(CLUBS),
         "club_colors": CLUB_COLORS,
         "communities": community_summary,
+        "lewica_communities": {
+            "nodes": lewica_nodes,
+            "edges": lewica_edges,
+            "groups": lewica_communities,
+        },
+        "zjednoczona_prawica_communities": {
+            "groups": zjednoczona_summaries,
+            "between_group_events": [
+                {"source": f"P{source + 1}", "target": f"P{target + 1}", "count": count}
+                for (source, target), count in sorted(zjednoczona_between_events.items())
+            ],
+        },
         "totals": {
             "nodes": graph.number_of_nodes(),
             "edges": graph.number_of_edges(),

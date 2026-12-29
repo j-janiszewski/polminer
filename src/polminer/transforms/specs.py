@@ -19,6 +19,9 @@ class AnalysisSpec:
     so a club-scoped graph contains only ties within the selected group(s). By
     default, both endpoints must be present in the account crosswalk; set
     ``registered_accounts_only=False`` to include external accounts as nodes.
+    Accounts replying to, retweeting, or quoting themselves (mostly threads) are
+    not ties between two accounts and are left out unless
+    ``include_self_interactions=True``.
     """
 
     start_date: date | None = None
@@ -27,6 +30,7 @@ class AnalysisSpec:
     source_artifacts: tuple[str, ...] = ()
     account_ids: tuple[str, ...] = ()
     registered_accounts_only: bool = True
+    include_self_interactions: bool = False
     club_field: ClubField | None = None
     club_labels: tuple[str, ...] = ()
     edge_mode: EdgeMode = "directed"

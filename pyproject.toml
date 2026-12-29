@@ -7,11 +7,25 @@ name = "polminer"
 version = "0.1.0"
 description = "Reproducible analysis of Polish parliament members' Twitter interactions"
 readme = "README.md"
-requires-python = ">=3.10"
-dependencies = ["duckdb==2.0.1", "networkx>=3.0,<4.0"]
+requires-python = ">=3.11"
+dependencies = ["duckdb==2.0.1", "networkx>=3.0,<4.0", "numpy>=1.24,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.17,<0.18"]
 
 [project.scripts]
 polminer-data = "polminer.data_layer:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py311"
+
+[tool.ruff.lint]
+# Likely bugs only (syntax, undefined names, unused code); no style rewrites.
+select = ["E4", "E7", "E9", "F"]

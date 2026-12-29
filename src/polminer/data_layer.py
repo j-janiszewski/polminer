@@ -47,8 +47,19 @@ def _read_accounts(path: Path) -> list[dict[str, Any]]:
     return records
 
 
-def build_database(baseline_dir: Path, database_path: Path, export_parquet: bool = True) -> dict[str, Any]:
-    """Create local source tables and optional Parquet exports from the golden baseline."""
+def build_database(
+    baseline_dir: Path,
+    database_path: Path,
+    export_parquet: bool = True,
+    *,
+    expected_tweet_rows: int | None = EXPECTED_TWEET_ROWS,
+    expected_account_rows: int | None = EXPECTED_ACCOUNT_ROWS,
+) -> dict[str, Any]:
+    """Create local source tables and optional Parquet exports from the golden baseline.
+
+    Row counts are checked against the published baseline by default. Pass other
+    counts, or ``None`` to skip a check, when building from different inputs.
+    """
     tweets_path = baseline_dir / "tweets.json"
     accounts_path = baseline_dir / "accounts_clubs.json"
     for path in (tweets_path, accounts_path):
@@ -106,10 +117,10 @@ def build_database(baseline_dir: Path, database_path: Path, export_parquet: bool
             raise ValueError(f"Expected unique tweet IDs, found {tweet_count - unique_ids} duplicate rows")
         if account_count != unique_accounts:
             raise ValueError(f"Expected unique account IDs, found {account_count - unique_accounts} duplicate rows")
-        if tweet_count != EXPECTED_TWEET_ROWS:
-            raise ValueError(f"Expected {EXPECTED_TWEET_ROWS:,} baseline tweets, found {tweet_count:,}")
-        if account_count != EXPECTED_ACCOUNT_ROWS:
-            raise ValueError(f"Expected {EXPECTED_ACCOUNT_ROWS:,} baseline accounts, found {account_count:,}")
+        if expected_tweet_rows is not None and tweet_count != expected_tweet_rows:
+            raise ValueError(f"Expected {expected_tweet_rows:,} baseline tweets, found {tweet_count:,}")
+        if expected_account_rows is not None and account_count != expected_account_rows:
+            raise ValueError(f"Expected {expected_account_rows:,} baseline accounts, found {account_count:,}")
 
         connection.execute(
             "CREATE OR REPLACE VIEW interaction_events AS "

@@ -46,6 +46,8 @@ def _event_filter(spec: AnalysisSpec) -> tuple[str, list[Any]]:
     elif spec.registered_accounts_only:
         clauses.append("s.twitter_account_id IS NOT NULL")
         clauses.append("t.twitter_account_id IS NOT NULL")
+    if not spec.include_self_interactions:
+        clauses.append("e.source_account_id <> e.target_account_id")
     if spec.club_field is not None:
         field_name = spec.club_field
         clauses.append(f"s.{field_name} IN (SELECT UNNEST(?))")

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import asdict
 from typing import Any
 
@@ -72,6 +73,25 @@ def build_interaction_graph(
             graph.add_node(account_id, **_node_attributes(account_id, attrs))
 
     return graph
+
+
+def aggregate_club_flows(
+    graph: nx.DiGraph, *, unlabeled: str = "No historical label"
+) -> list[dict[str, Any]]:
+    """Count events from author club to target club, split by interaction type.
+
+    Flows are derived from the graph so their total always equals its weight sum.
+    """
+    counts: Counter[tuple[str, str, str]] = Counter()
+    for source, target, attrs in graph.edges(data=True):
+        source_club = graph.nodes[source].get("historical_club") or unlabeled
+        target_club = graph.nodes[target].get("historical_club") or unlabeled
+        for kind, count in attrs["interaction_counts"].items():
+            counts[(source_club, target_club, kind)] += count
+    return [
+        {"source": source, "target": target, "type": kind, "count": count}
+        for (source, target, kind), count in sorted(counts.items())
+    ]
 
 
 def summarize_graph(graph: nx.Graph | nx.DiGraph) -> dict[str, Any]:
