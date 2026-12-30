@@ -3,70 +3,279 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A focused look at informal interactions among Polish Sejm members on Twitter, including a 2020 PiS crisis around the animal-welfare bill.">
-<title>Polminer — The Sejm talks on Twitter</title>
+<meta name="description" content="What thousands of retweets, replies and quotes reveal about Polish politics, and how a coalition broke up on Twitter nine months early.">
+<title>Polminer — A map of Polish politics, drawn by its tweets</title>
+<link rel="canonical" href="https://j-janiszewski.github.io/polminer/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123338'/%3E%3Cpath d='M9 22 16 9l8 11z' fill='none' stroke='%23d8ec87' stroke-width='2'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='9' cy='22' r='3.5'/%3E%3Ccircle cx='16' cy='9' r='3.5'/%3E%3Ccircle cx='24' cy='20' r='3.5'/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://j-janiszewski.github.io/polminer/">
+<meta property="og:title" content="A map of politics, drawn by tweets">
+<meta property="og:description" content="53,424 interactions between Polish MPs, and a coalition that broke up on Twitter nine months early.">
+<meta property="og:image" content="https://j-janiszewski.github.io/polminer/cover.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--ink:#172a2d;--muted:#617378;--paper:#f4f3ee;--panel:#fff;--line:#dce1dc;--deep:#123338;--teal:#267c75;--lime:#d8ec87;--shadow:0 12px 34px rgba(18,51,56,.08)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}
-.topbar{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1120px)/2));border-bottom:1px solid #d5dad5}.brand{font-weight:800;letter-spacing:-.04em;font-size:19px}.brand i{font-style:normal;color:var(--teal)}.topbar a{font-size:13px;text-decoration:none;color:#53666a}
-.hero{background:var(--deep);color:#eff5ed;padding:62px max(22px,calc((100vw - 1120px)/2)) 42px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:-110px;top:-190px;width:560px;height:560px;border:1px solid #ffffff18;border-radius:50%;box-shadow:0 0 0 60px #ffffff08,0 0 0 120px #ffffff05;pointer-events:none}.hero-inner{position:relative;z-index:1;max-width:1120px;margin:auto}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:750;color:#a8c9bd}.hero h1{max-width:820px;font-size:clamp(40px,6vw,72px);line-height:.98;letter-spacing:-.06em;margin:19px 0 17px;font-weight:760}.hero h1 span{color:var(--lime)}.hero .dek{max-width:690px;color:#cfddda;font-size:17px;margin:0}.hero .method-line{display:inline-flex;align-items:center;gap:9px;margin-top:19px;color:#aec4bf;font-size:13px}.hero .method-line:before{content:"";width:24px;height:2px;background:var(--lime)}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:34px;border-top:1px solid #ffffff2a;max-width:760px}.stat{padding:16px 22px 0 0}.stat strong{display:block;color:white;font-size:25px;letter-spacing:-.04em}.stat span{color:#a9bfba;font-size:12px}
-main{max-width:1120px;margin:0 auto;padding:0 22px 60px}.section{padding:54px 0 8px}.section-head{display:grid;grid-template-columns:65px minmax(0,1fr);gap:10px;align-items:start;margin-bottom:20px}.num{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--teal);padding-top:7px}.section h2{font-size:clamp(28px,4vw,40px);line-height:1.04;letter-spacing:-.045em;margin:0 0 9px}.section .intro{color:var(--muted);max-width:760px;margin:0;font-size:15px}.story-note{border-left:3px solid var(--teal);padding:10px 14px;background:#e8eee8;color:#31484b;font-size:13px;margin:16px 0 0;max-width:830px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);overflow:hidden}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 18px;border-bottom:1px solid #e8ece8}.panel-head strong{font-size:14px}.panel-head small{display:block;color:var(--muted);font-size:11px}.switch{display:flex;gap:3px;padding:3px;border:1px solid #d4dfda;border-radius:8px;background:#f4f7f4}.switch button{border:0;background:transparent;color:#53666a;padding:7px 10px;border-radius:6px;font-size:11px}.switch button[aria-pressed="true"]{background:var(--deep);color:white}.graph-row{display:grid;grid-template-columns:minmax(0,1fr) 220px;min-height:450px}.graph-wrap{height:490px;background:radial-gradient(ellipse at 50% 46%,#fbfcfa,#f2f5f2)}canvas{display:block;width:100%;height:100%}.main-canvas{cursor:default}.detail{border-left:1px solid #e8ece8;padding:17px 15px;background:#fcfdfb}.detail .label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#7a898b;font-weight:750}.detail h3{margin:8px 0 2px;font-size:18px;letter-spacing:-.03em}.detail .club{font-size:12px;color:var(--muted)}.detail dl{display:grid;grid-template-columns:1fr auto;gap:7px 9px;margin:17px 0 0;font-size:11px}.detail dt{color:#708084}.detail dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}.detail .prompt{font-size:12px;color:var(--muted);margin-top:8px}.legend{display:flex;gap:7px 13px;flex-wrap:wrap;padding:11px 17px;border-top:1px solid #edf0ec;font-size:10px;color:#4f6266}.legend-item{white-space:nowrap}.swatch{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.footnote{padding:10px 17px;background:#f8faf7;color:#718083;font-size:10px;border-top:1px solid #edf0ec}
-.subparty-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.subparty-card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:11px 12px}.subparty-card strong{display:block;font-size:12px}.subparty-card span{display:block;font-size:11px;color:var(--muted);margin-top:4px}.alt-lead{margin-top:12px}.finding{background:#e8eee8;border-radius:12px;padding:15px 17px;margin-top:15px;font-size:13px;color:#365054}.finding strong{color:var(--ink)}.lewica-focus{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}.lewica-focus h3{margin:0 0 5px;font-size:21px;letter-spacing:-.03em}.lewica-focus>p{margin:0;color:var(--muted);font-size:13px;max-width:790px}.lewica-stats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.lewica-stats span{background:#f8edf3;border:1px solid #ecd7e2;border-radius:20px;padding:5px 10px;font-size:11px;color:#693752}.lewica-graph{display:grid;grid-template-columns:minmax(0,1fr) 210px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.lewica-canvas-wrap{height:370px;background:radial-gradient(ellipse at 50% 46%,#fbfcfa,#f2f5f2)}#lewicaGraph{cursor:default}.lewica-detail{border-left:1px solid #e8ece8;padding:15px;background:#fcfdfb}.lewica-detail b{display:block;margin:8px 0 3px;font-size:16px}.lewica-detail small{color:var(--muted);font-size:11px}.method{margin-top:15px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--muted);font-size:11px}.method summary{cursor:pointer;color:var(--ink);font-weight:700}.method p{margin:9px 0 0}footer{max-width:1120px;margin:0 auto;padding:20px 22px 30px;color:#708084;font-size:10px;border-top:1px solid #dbe1dc;display:flex;justify-content:space-between;gap:14px}.footer-brand{font-weight:800;letter-spacing:-.04em;color:var(--ink)}
-.matrix-summary{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;background:#e8eee8;border-radius:12px;padding:14px 17px;margin:0 0 14px;color:#365054}.matrix-summary strong{font-size:24px;letter-spacing:-.04em;color:var(--ink)}.matrix-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 16px;box-shadow:var(--shadow)}.matrix-caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 8px;font-size:11px;color:var(--muted)}.matrix-scroll{overflow:auto}.matrix{border-collapse:separate;border-spacing:4px;width:100%;min-width:760px}.matrix th{font-size:10px;text-align:center;color:#52666a;padding:5px}.matrix th.rowhead{text-align:right;white-space:nowrap}.matrix td{min-width:78px;height:53px;text-align:center;border-radius:5px;font-weight:750;font-size:11px;font-variant-numeric:tabular-nums}.matrix td.same{box-shadow:inset 0 0 0 2px #c23983}.matrix td small{display:block;font-size:9px;font-weight:500;opacity:.76}.matrix-legend{display:flex;gap:12px;flex-wrap:wrap;padding-top:10px;font-size:10px;color:var(--muted)}
-.episode-summary{margin:10px 0;color:var(--muted);font-size:12px}.episode-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.episode-stat{border:1px solid var(--line);border-radius:9px;background:#fff;padding:10px}.episode-stat strong{display:block;font-size:20px;letter-spacing:-.04em;color:var(--ink)}.episode-stat span{display:block;font-size:10px;color:var(--muted);line-height:1.35}.episode-timeline{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.episode-card{border:1px solid var(--line);border-radius:9px;padding:11px 12px;background:#fff}.episode-card time{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);font-weight:800}.episode-card p{font-size:11px;color:#4f6266;margin:5px 0 0}.mention-list{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.mention-list span{background:#f2f5f2;border:1px solid #e1e7e1;border-radius:20px;padding:4px 8px;font-size:10px;color:#385153}.episode-note{padding:10px 12px;background:#f8faf7;border-left:3px solid #c79330;border-radius:0 8px 8px 0;margin-top:12px;font-size:10px;color:#667779}.episode-sources{margin-top:9px;font-size:10px;color:var(--muted)}.episode-sources a{color:var(--teal)}
-@media(max-width:760px){.hero{padding-top:42px}.stats{grid-template-columns:repeat(3,1fr)}.section{padding-top:40px}.section-head{grid-template-columns:42px minmax(0,1fr)}.graph-row,.lewica-graph{grid-template-columns:1fr}.subparty-grid{grid-template-columns:1fr}.graph-wrap{height:55vh;min-height:360px}.detail,.lewica-detail{border-left:0;border-top:1px solid #e8ece8}.panel-head{align-items:flex-start;flex-direction:column}.lewica-canvas-wrap{height:340px}.episode-stats{grid-template-columns:1fr}.episode-timeline{grid-template-columns:1fr}}
-@media(max-width:480px){main{padding-left:14px;padding-right:14px}.hero{padding-left:17px;padding-right:17px}.stats{gap:7px}.stat strong{font-size:20px}.stat span{font-size:10px}.section-head{gap:4px}.section .intro{font-size:14px}.switch button{padding:6px 8px}.graph-wrap{min-height:320px}.lewica-canvas-wrap{height:300px}footer{flex-direction:column}}
+:root{color-scheme:light;--ink:#172a2d;--muted:#5b6c70;--paper:#f4f3ee;--panel:#fff;--line:#dce1dc;--deep:#123338;--lime:#d8ec87;--left:#257de0;--expelled:#f47230;--stayed:#00b894;--neutral:#8b979a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{width:min(1040px,100% - 40px);margin:0 auto}
+.brand{font-weight:800;letter-spacing:-.03em;font-size:19px;margin-bottom:52px}
+h1{font-size:clamp(42px,6.4vw,82px);line-height:.98;letter-spacing:-.045em;margin:0 0 22px;text-wrap:balance}
+h1 span{color:var(--lime)}
+.dark{background:var(--deep);color:#eef4f2}.dark p{color:#c5d4d2}.dark strong{color:#fff}
+section{padding:64px 0 0}
+h2{font-size:clamp(27px,3.6vw,38px);line-height:1.12;letter-spacing:-.03em;margin:0 0 12px;max-width:24ch;text-wrap:balance}
+section>.wrap>p{max-width:66ch;margin:0 0 14px}section>.wrap>p.note{margin-top:14px;max-width:76ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:22px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--muted);margin-bottom:12px}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:11px;height:11px;border-radius:50%;flex:none}.legend i.sq{border-radius:2px}.legend i.tick{width:2px;border-radius:0}
+:focus-visible{outline:3px solid #7fb1f0;outline-offset:2px}
+svg{display:block;width:100%;overflow:visible}svg text{font-family:inherit;fill:var(--ink);font-size:13px}svg text.m{fill:var(--muted)}
+.halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.note{color:var(--muted);font-size:14.5px;margin:14px 0 0;max-width:72ch}
+.alarm{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,1fr);gap:28px}
+.alarm h3{margin:0 0 4px;font-size:18px}.alarm ul{list-style:none;padding:0;margin:12px 0 0}
+.alarm li{padding:7px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}.alarm li small{display:block;color:var(--muted);font-size:13.5px}
+.bar{cursor:pointer}.bar .hit{fill:transparent}.bar:hover .hit,.bar.on .hit{fill:#172a2d12}.bar:focus-visible{outline:none}.bar:focus-visible .hit{stroke:#7fb1f0;stroke-width:3}
+details{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;font-weight:650}
+#tip{position:fixed;pointer-events:none;background:var(--deep);color:#fff;border-radius:7px;padding:7px 11px;font-size:13.5px;line-height:1.4;max-width:250px;opacity:0;z-index:5;white-space:pre-line}
+a{color:#145e9e}footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 44px;color:var(--muted);font-size:14px}
+#grid{margin-top:38px}#grid .cell{fill:#2c4f55}#grid .cell.quiet{fill:#20434a}#grid .cell.lit{fill:var(--lime)}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;color:#b9cbc9;font-size:14.5px}.key span{display:flex;gap:8px;align-items:center}.key i{width:11px;height:11px;border-radius:2px}
+.story{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr);gap:48px;width:min(1180px,100% - 40px);margin:0 auto}
+.stage{position:sticky;top:5vh;height:90vh;display:flex;flex-direction:column;justify-content:center}
+.stage .panel{margin:0}.stage .legend{margin:0 0 6px}
+#range{color:var(--muted);font-size:14px;margin:4px 0 0;font-variant-numeric:tabular-nums}
+.step{min-height:88vh;display:flex;flex-direction:column;justify-content:center}
+.step time{font-weight:700;color:#145e9e;font-size:15px}
+.step h2{font-size:clamp(28px,3.1vw,38px);margin:4px 0 12px}
+.step p{margin:0 0 12px;max-width:44ch}
+.tweet{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin:6px 0 16px;max-width:430px}
+.tweet header{display:block;font-size:14px;color:var(--muted);margin-bottom:7px}.tweet header b{color:var(--ink)}
+.tweet blockquote{margin:0;font-size:17px;line-height:1.45}.tweet footer{margin:0;border:0;padding:0;font-size:13px;color:var(--muted);margin-top:9px}
+@media(max-width:820px){
+.story{display:block;width:100%}.stage{top:0;height:auto;z-index:2;background:var(--paper);padding:8px 10px;border-bottom:1px solid var(--line)}
+.stage .panel{padding:10px 12px}.stage .legend{font-size:12px;gap:2px 12px}#range{font-size:12.5px}
+.step{min-height:78vh;padding:0 20px;justify-content:flex-start;padding-top:8vh}
+.alarm,.bars,.made,.about{grid-template-columns:1fr}.panel{padding:14px}section{padding-top:50px}}
+
+/* Opening: the map stays put while the text scrolls over it */
+.map{position:relative}.map canvas{position:sticky;top:0;display:block;width:100%;height:100vh;height:100svh}
+.over{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.a{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;width:min(1180px,100% - 40px);margin:0 auto}
+.a>*{max-width:430px}.a h1{max-width:9.5ch}.a h2{font-size:clamp(30px,3.6vw,44px);max-width:12ch}.a p{margin:0 0 12px;font-size:18px}
+.a:last-child{padding-bottom:20vh}
+.brand{position:absolute;top:26px;left:max(20px,calc((100% - 1180px)/2));margin:0;color:#eef4f2;z-index:1}
+.cue{margin-top:26px!important;color:var(--lime)!important;font-weight:650}
+.swatches{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14.5px;color:#d5e1df;margin-top:6px}.swatches span{display:flex;gap:7px;align-items:center}.swatches i{width:11px;height:11px;border-radius:50%}
+.bars{display:grid;grid-template-columns:1fr;gap:20px;margin-top:30px;max-width:820px}
+.bars div.row{display:grid;grid-template-columns:110px 1fr;gap:4px 16px;align-items:center}
+.bars b{font-size:18px}.track{height:34px;border-radius:4px;background:#d9dfdb;display:flex;gap:2px;overflow:hidden}.track i{display:block;background:var(--left);border-radius:4px 0 0 4px}
+.bars small{grid-column:2;color:var(--muted);font-size:14.5px}
+.break{padding:74px 0 64px;margin-top:84px}.break h2{font-size:clamp(40px,6.4vw,76px);line-height:1;letter-spacing:-.045em;max-width:none}.break h2 span{color:var(--lime)}.break p{max-width:60ch;font-size:18px;margin:0 0 12px}
+.made{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:26px}.made b{display:block;font-size:19px;margin-bottom:4px}.made p{margin:0;font-size:16px;color:var(--muted)}.made div{border-top:3px solid var(--deep);padding-top:12px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px}.about h2{grid-column:1/-1;margin:0}.about p{margin:0 0 10px}
+.button{display:inline-block;background:var(--deep);color:#fff;text-decoration:none;font-weight:650;border-radius:8px;padding:12px 18px;margin-top:8px}
+@media(max-width:820px){.alarm,.bars,.about{grid-template-columns:1fr}.made{grid-template-columns:1fr 1fr}
+.a{justify-content:flex-end;padding-bottom:5vh}.a:last-child{padding-bottom:5vh}.a>*{max-width:none}.a h2{max-width:none;margin-bottom:8px}.a p{font-size:16.5px;margin-bottom:8px}
+.a .card{background:#123338e6;border:1px solid #35555a;border-radius:12px;padding:16px}.bars div.row{grid-template-columns:78px 1fr}}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="brand">POL<i>MINER</i></div><a href="#study">The interaction network ↓</a></div>
-<header class="hero"><div class="hero-inner"><div class="eyebrow">A seminar study · Poland’s Sejm · Twitter interactions</div><h1>The Sejm talks.<br><span>The network shows how.</span></h1><p class="dek">Twitter turns everyday political commentary into a public trail of informal contact. This archive captures <span id="heroEvents"></span> retweets, replies, and quotes between parliamentary accounts—and lets us look for structure beneath the party labels.</p><div class="method-line">Observed tweets · 1 September 2019 — 28 June 2020</div><div class="stats"><div class="stat"><strong id="statAccounts"></strong><span>connected accounts</span></div><div class="stat"><strong id="statTies"></strong><span>directed account ties</span></div><div class="stat"><strong id="statEvents"></strong><span>observed interactions</span></div></div></div></header>
-<main id="study">
-<section class="section" id="parliament"><div class="section-head"><div class="num">01 / SEJM</div><div><h2>First: the whole chamber.</h2><p class="intro">Each dot is an account. Lines follow retweets, replies, and quotes from author to target. Change the color to see how detected interaction communities sit against the historical party labels.</p><div class="story-note"><strong>One thing to do:</strong> hover a dot to see the account and highlight its observed ties. Switch colors to compare party blocs with the model’s groupings.</div></div></div>
-<div class="panel"><div class="panel-head"><div><strong>357 connected parliamentary accounts</strong><small>One point per account · line width reflects event count</small></div><div class="switch" role="group" aria-label="Color accounts by"><button id="partyMode" type="button" aria-pressed="true">Historical party</button><button id="communityMode" type="button" aria-pressed="false">Detected community</button></div></div><div class="graph-row"><div class="graph-wrap"><canvas id="parliamentGraph" class="main-canvas" aria-label="Whole Sejm account interaction graph"></canvas></div><aside class="detail" id="memberDetail"><div class="label">Account detail</div><div class="prompt">Hover a node to identify an account and highlight its direct ties.</div></aside></div><div class="legend" id="mainLegend"></div><div class="footnote">Accounts replying to, retweeting, or quoting themselves are not counted. The network omits 45 accounts without a qualifying observed tie. Historical club labels have no effective dates.</div></div></section>
+<main>
+<div class="map dark">
+<div class="brand">POLMINER</div>
+<canvas id="map" role="img" aria-label="Network of Polish MPs, drawn from their interactions on Twitter"></canvas>
+<div class="over">
+<div class="a"><h1>A map of politics, <span>drawn by tweets.</span></h1><p>Politicians choose in public, every day, whom to share, answer and argue with. Put thousands of those small choices together and you can see alliances form, and fall apart.</p><p class="cue">Scroll to draw the map ↓</p></div>
+<div class="a"><div class="card"><h2>It starts with one tweet</h2><p>One MP retweets, answers or quotes another. We draw a line between them.</p><p id="pairText"></p></div></div>
+<div class="a"><div class="card"><h2>Then all the others</h2><p id="egoText"></p></div></div>
+<div class="a"><div class="card"><h2>Now everyone</h2><p id="allText"></p><p>MPs who interact a lot are pulled together. Those who don’t drift apart. That is the only rule.</p></div></div>
+<div class="a"><div class="card"><h2>And the parties appear</h2><p id="partyText"></p><div class="swatches" id="swatches"></div></div></div>
+</div></div>
 
-<section class="section" id="flows"><div class="section-head"><div class="num">02 / FLOWS</div><div><h2>Most interactions stay within the same party.</h2><p class="intro">This matrix counts observed retweets, replies, and quotes from an author’s historical club to the target’s club. Rows are authors; columns are targets.</p></div></div><div class="matrix-summary"><strong id="withinShare"></strong><span id="withinCount"></span></div><div class="matrix-card"><div class="matrix-caption"><span>Author’s historical club → target’s historical club</span><span>Cell: events · small text: share of that row</span></div><div class="matrix-scroll" id="matrixContainer"></div><div class="matrix-legend"><span><i class="swatch" style="background:#c23983"></i>Same-club cell</span><span>Labels are historical roster snapshots without effective dates.</span></div></div><div class="finding"><strong>Why zoom in?</strong> Party lines explain most of the overall pattern. The next view asks whether a party’s own interaction network contains smaller, less obvious groups.</div></section>
+<section><div class="wrap">
+<h2>They share friends and argue with rivals</h2>
+<p>Not all lines mean the same thing. Replies cross party lines all the time. Retweets almost never do, which makes them a good sign of who is on whose side.</p>
+<div class="bars" id="bars"></div>
+</div></section>
 
-<section class="section" id="lewica"><div class="section-head"><div class="num">03 / LEWICA</div><div><h2>Inside Lewica, the pattern gets more interesting.</h2><p class="intro">A second community detection run uses only accounts with observed ties to other Lewica accounts. It finds three interaction groups, even though all nodes share the same historical party label.</p></div></div><div class="finding"><strong>The less obvious division:</strong> the full parliament view places most Lewica accounts together. Zooming into Lewica’s own ties reveals three smaller communities that party membership alone would hide.</div><div class="lewica-focus"><div class="lewica-stats" id="lewicaStats"></div><div class="lewica-graph"><div class="lewica-canvas-wrap"><canvas id="lewicaGraph" aria-label="Lewica interaction network with three detected communities"></canvas></div><aside class="lewica-detail" id="lewicaDetail"><span class="label">Focused view</span><b>Three interaction groups</b><small>Hover a node to see the account. Group positions are spaced to make the split easy to inspect.</small></aside></div></div><div class="finding"><strong>What the split seems to capture:</strong> the interaction-only groups line up with some of Lewica’s historical coalition origins: the smallest group contains all six accounts labeled Lewica Razem, and eight of the nine in another group are labeled Wiosna. The largest group also mixes 14 SLD, seven Wiosna, and four nonpartisan members. Since the clustering did not use subparty labels, the alignment suggests earlier coalition networks still shape interaction inside the wider club.</div><div class="subparty-grid" id="lewicaSubpartyCards"></div>
-<details class="method alt-lead" id="piSLead" open><summary>A second story to test: Ardanowski and the animal-welfare bill</summary><p class="episode-summary">A time-bounded case study · 17 September–24 November 2020. After the animal-welfare bill passed the Sejm, reports said Ardanowski and other suspended PiS MPs might leave. With the coalition reported at 235 seats and a majority requiring 231, a six-MP departure could have cost it control. The archive lets us inspect what these accounts posted during the crisis.</p><div class="episode-stats"><div class="episode-stat"><strong id="episodeCohort"></strong><span>of 15 suspended accounts mapped in this account crosswalk</span></div><div class="episode-stat"><strong id="episodeMentions"></strong><span>issue-related directed @mention links in 4 posts, 4–24 November</span></div><div class="episode-stat"><strong id="episodeArdanowskiEdges"></strong><span>retweets, replies, or quotes involving Ardanowski, 4–24 November</span></div></div><div class="episode-timeline"><article class="episode-card"><time>17 September</time><p>Ardanowski denies reports he had resigned and says he has no such plan.</p></article><article class="episode-card"><time>18 September</time><p>The Sejm passes the animal-welfare bill, setting off the conflict inside PiS.</p></article><article class="episode-card"><time>9 October</time><p>Ardanowski posts that his continued membership in the PiS club depends on changing the law.</p></article><article class="episode-card"><time>4 November</time><p>Media report that six suspended MPs may leave. That would put the coalition’s narrow majority at risk.</p></article><article class="episode-card"><time>17–18 November</time><p>Four issue-related posts contain 10 directed mention links among five mapped MPs. Wróblewski repeatedly tags Ardanowski, Małecki, and Zawiślak; Małecki posts in the same discussion and tags the group. Uściński says Małecki did not plan to leave.</p></article><article class="episode-card"><time>24 November</time><p>Ardanowski says he had been ready to form a parliamentary circle, but chose to stay after speaking with Kaczyński.</p></article></div><div class="mention-list" id="episodeMentionPaths" aria-label="Mention paths in issue-related posts"></div><div class="episode-note" id="episodeActivity"></div><div class="episode-sources">Context: <a href="https://wiadomosci.wp.pl/piatka-dla-zwierzat-zawieszeni-poslowie-maja-opuscic-partie-pis-straci-wiekszosc-w-sejmie-6572086811704096a" target="_blank" rel="noreferrer">WP, 4 Nov 2020</a> reported that six MPs might leave, with the ruling coalition at 235 seats against a 231-seat majority; <a href="https://polskieradio24.pl/artykul/2626346,rozbicie-zjednoczonej-prawicy-byloby-nieodpowiedzialnoscia-jan-krzysztof-ardanowski-zostaje-w-klubie-pis" target="_blank" rel="noreferrer">Polskie Radio, 24 Nov 2020</a> reported that Ardanowski chose to remain.</div><div class="episode-note">The standard retweet/reply/quote graph has no Ardanowski edge in the reported-exit window. These 10 links are reconstructed from tweet text, not structured interaction records. The small mapped group and incomplete account coverage cannot establish that MPs coordinated a breakaway.</div></details>
-<details class="method"><summary>How to read this result</summary><p>Communities are weighted Louvain groupings of observed ties, without party labels as input. For the Lewica view, ties are treated as undirected and weighted by events in both directions. The displayed positions separate groups for legibility; space between groups is not a measure of distance. This is a descriptive result from one historical dataset, not an official division or a claim about influence.</p></details></section>
+<div class="break dark"><div class="wrap">
+<h2>They broke up <span>on Twitter first.</span></h2>
+<p>So what if allies stop sharing each other? In August 2021 Poland’s governing coalition fell apart, and five MPs walked out. On Twitter, they had stopped sharing their partners’ posts <strong>nine months earlier</strong>.</p>
+<svg id="grid" role="img" aria-label="Every retweet by the five MPs in date order, highlighting retweets of coalition partners"></svg>
+<div class="key"><span><i style="background:var(--lime)"></i>One of the five retweets a coalition partner</span><span><i style="background:#3d656c"></i>One of the five retweets their own party</span></div>
+<p id="gridText" style="margin-top:18px"></p>
+</div></div>
+
+<div class="story" style="margin-top:20px">
+<div class="stage"><div class="panel">
+<div class="legend"><span><i style="background:var(--left)"></i>Will walk out</span><span><i style="background:var(--expelled)"></i>Will be expelled</span><span><i style="background:var(--stayed)"></i>Will stay with the government</span></div>
+<svg id="net" role="img" aria-label="Retweet network of thirteen Porozumienie MPs, changing as the story moves on"></svg>
+<p id="range"></p>
+</div></div>
+<div class="steps">
+<article class="step b" data-end="2020-03-01" data-focus=""><time>Early 2020</time><h2>It starts out friendly</h2><p>These dots are MPs from <strong>Porozumienie</strong>, a small party that helps keep Poland’s government in power. The square is everyone else in the governing camp, mostly the much larger <strong>Law and Justice</strong> party.</p><p>This time a line means retweets only. Right now there are lines everywhere.</p></article>
+<article class="step b" data-end="2020-10-01" data-focus="Jaroslaw_Gowin JEmilewicz"><time>April to September 2020</time><h2>The first cracks</h2><p>The allies clash over holding a presidential election in the middle of the pandemic. Party leader <strong>Jarosław Gowin</strong> resigns as deputy prime minister.</p><p>His own party colleague, <strong>Jadwiga Emilewicz</strong>, takes the job. By September she has quit the party, but not the government.</p></article>
+<article class="step b" data-end="2021-02-01" data-focus="Jaroslaw_Gowin"><time>1 November 2020</time><h2>The last kind word</h2><p>Gowin is back in government, and shares a tweet by the prime minister, <strong>Mateusz Morawiecki</strong>, about doubling pay for medical staff:</p><div class="tweet"><header><b>Jarosław Gowin</b> retweeted <b>Mateusz Morawiecki</b></header><blockquote>“From today we are raising their pay by 100%. Nobody deserves it more than they do.”</blockquote><footer>Translated excerpt · 1 Nov 2020</footer></div><p>It looks like nothing special. But neither Gowin nor the four MPs who later walk out with him will retweet a partner again before the break.</p></article>
+<article class="step b" data-end="2021-03-01" data-focus="KamilBortniczuk JacekZalek Cieslak_Mich"><time>February 2021</time><h2>Three are thrown out</h2><p>Porozumienie expels <strong>Bortniczuk</strong>, <strong>Żalek</strong> and <strong>Cieślak</strong>.</p><p id="trioText"></p></article>
+<article class="step b" data-end="2021-08-01" data-focus="Jaroslaw_Gowin IwonaMichalek michalwypij MagdalenaSroka Stan_Bukowiec"><time>Spring and summer 2021</time><h2>The silent treatment</h2><p>Officially, they still govern together. On Twitter, there is no line left between the blue dots and the square.</p><p id="silentText"></p><p>When they finally address their partners again, days before the end, it is a public row about taxes:</p><div class="tweet"><header><b>Magdalena Sroka</b> to <b>Kazimierz Smoliński</b></header><blockquote>“Manipulation level 10…”</blockquote><footer>Translated excerpt · 6 Aug 2021</footer></div></article>
+<article class="step b" data-end="2022-03-01" data-focus=""><time>10 August 2021</time><h2>Now it is official</h2><p>Gowin is dismissed from the government, at the request of Morawiecki: the same man whose tweet he had shared in November.</p><p>He leaves with four of his MPs. The rest stay. Two groups on Twitter are now two groups in parliament.</p></article>
+</div></div>
+
+<section><div class="wrap">
+<h2>Coincidence? I&nbsp;checked everyone&nbsp;else</h2>
+<p id="alarmText"></p>
+<div class="panel alarm"><div><div class="legend"><span><i class="sq" style="background:var(--left)"></i>Went quiet, later walked out</span><span><i class="sq" style="background:var(--neutral)"></i>Went quiet, did not</span></div><svg id="alarm" role="group" aria-label="MPs who had gone quiet, by month"></svg></div><div aria-live="polite"><h3 id="aTitle"></h3><div class="note" id="aSub" style="margin:0"></div><ul id="aList"></ul></div></div>
+<p class="note">Select a month to see the names. “Quiet” means at least 10 retweets inside their own parliamentary club in 180 days, and none of a partner party. Each club’s largest party is left out.</p>
+<p style="margin-top:18px"><strong>It is a clue, not a crystal ball.</strong> This is one break-up, studied afterwards. One MP who looked just as quiet stayed with the government, and two who switched parties on their own gave no such sign.</p>
+<details><summary>Sources for the political events</summary><p class="note">
+<a href="https://www.bankier.pl/wiadomosc/Gowin-podaje-sie-do-dymisji-Wicepremierem-Jadwiga-Emilewicz-7857074.html">Gowin resigns, Emilewicz takes over (April 2020)</a> ·
+<a href="https://www.gazetaprawna.pl/wiadomosci/artykuly/1491902,jadwiga-emilewicz-opuszcza-porozumienie-wywiad.html">Emilewicz leaves the party (September 2020)</a> ·
+<a href="https://www.gazetaprawna.pl/wiadomosci/kraj/artykuly/8088872,bielan-bortniczuk-wykluczenie-z-porozumienia.html">Bortniczuk expelled</a> and <a href="https://www.gazetaprawna.pl/wiadomosci/kraj/artykuly/8094869,porozumienie-jaroslawa-gowina-sad-kolezenski-wykluczenie-8-czlonkow.html">eight more, including Żalek and Cieślak (February 2021)</a> ·
+<a href="https://www.aljazeera.com/news/2021/8/10/polands-prime-minister-fires-deputy-as-ruling-coalition-crumbles">Gowin dismissed (10 August 2021)</a> ·
+<a href="https://en.wikipedia.org/wiki/Second_Morawiecki_cabinet">Gowin’s dates in government</a> ·
+<a href="https://forsal.pl/gospodarka/polityka/artykuly/8225182,gowin-tworzymy-kolo-parlamentarne-porozumienia.html">Who left with Gowin</a> ·
+<a href="https://www.gazetaprawna.pl/wiadomosci/kraj/artykuly/8225877,ociepa-sejm-zawiazanie-zespolu-parlamentarnego-polska-odnowa.html">The group formed by those who stayed</a></p></details>
+</div></section>
+
+<section><div class="wrap">
+<h2>How it is made</h2>
+<div class="made"><div><b>Collect</b><p>1.7 million tweets by Polish MPs, merged from three archives and matched to people and parties.</p></div><div><b>Model</b><p>A DuckDB database that turns tweets into 1.4 million retweets, replies and quotes.</p></div><div><b>Analyse</b><p>Networks built in Python with NetworkX, over any period, party or type of interaction.</p></div><div><b>Check</b><p>Automated tests on every change, and published numbers verified against the full archive.</p></div></div>
+</div></section>
+
+<section><div class="wrap about">
+<h2>About</h2>
+<div><p>Polminer began in 2020 as a student research project by Jan Janiszewski and Antoni Siemiński, mentored by Piotr Sobczyk. The original was written in R.</p></div>
+<div><p>In 2026 Jan Janiszewski rebuilt it in Python, with a new data pipeline, new analysis and this page.</p><a class="button" href="https://github.com/j-janiszewski/polminer">See the code on GitHub</a></div>
+</div></section>
 </main>
-<footer><span class="footer-brand">POLMINER</span><span>Historical club labels · local archive · no tracking</span><span>Generated from the Polminer DuckDB baseline</span></footer>
-<script>const DATA=__DATA__;</script>
+<footer><div class="wrap" id="foot"></div></footer>
+<div id="tip" role="tooltip"></div>
+<script>const PAYLOAD=__DATA__, DATA=PAYLOAD.coalition, MAP=PAYLOAD.parliament;</script>
 <script>
-const CLUB_COLORS=DATA.club_colors, COMMUNITY_COLORS=DATA.communities.map(c=>c.color), CLUBS=DATA.clubs;
-const NODE_BY_ID=new Map(DATA.nodes.map(n=>[n.id,n]));
-const mainState={color:'club',hover:null};
-const mainCanvas=document.getElementById('parliamentGraph');
-const mainCtx=mainCanvas.getContext('2d');
-document.getElementById('statAccounts').textContent=DATA.totals.nodes.toLocaleString();
-document.getElementById('statTies').textContent=DATA.totals.edges.toLocaleString();
-document.getElementById('statEvents').textContent=document.getElementById('heroEvents').textContent=DATA.totals.interaction_events.toLocaleString();
-function colorFor(node){if(mainState.color==='community'){const c=DATA.communities.find(item=>item.id===node.community);return c?.color||'#7c8b91'}return CLUB_COLORS[node.club]||'#7c8b91'}
-function mainPoint(node,w,h){const pad=23;return{x:pad+node.party_x*(w-pad*2),y:pad+node.party_y*(h-pad*2)}}
-function drawMain(){const dpr=window.devicePixelRatio||1,r=mainCanvas.getBoundingClientRect(),w=r.width,h=r.height;mainCanvas.width=Math.round(w*dpr);mainCanvas.height=Math.round(h*dpr);mainCtx.setTransform(dpr,0,0,dpr,0,0);mainCtx.clearRect(0,0,w,h);const points=new Map(DATA.nodes.map(n=>[n.id,mainPoint(n,w,h)])),active=mainState.hover;for(const e of DATA.edges){const a=points.get(e.source),b=points.get(e.target),focus=active&&(e.source===active.id||e.target===active.id);mainCtx.beginPath();mainCtx.moveTo(a.x,a.y);mainCtx.lineTo(b.x,b.y);mainCtx.strokeStyle=focus?'rgba(26,65,72,.72)':'rgba(55,76,84,.045)';mainCtx.lineWidth=focus?Math.min(3,.8+Math.sqrt(e.weight)*.11):.35;mainCtx.stroke()}for(const n of DATA.nodes){const p=points.get(n.id),chosen=active?.id===n.id,rad=chosen?5.5:2.5+Math.min(1.7,Math.sqrt(n.in_weight+n.out_weight)*.018);mainCtx.beginPath();mainCtx.arc(p.x,p.y,rad,0,Math.PI*2);mainCtx.fillStyle=colorFor(n);mainCtx.globalAlpha=chosen?1:.86;mainCtx.fill();mainCtx.globalAlpha=1;if(chosen){mainCtx.strokeStyle='#fff';mainCtx.lineWidth=2;mainCtx.stroke();mainCtx.font='650 11px system-ui';mainCtx.textAlign='left';mainCtx.fillStyle='#15353a';mainCtx.fillText(n.name,p.x+8,p.y-7)}}}
-function mainHover(event){const r=mainCanvas.getBoundingClientRect(),x=event.clientX-r.left,y=event.clientY-r.top;let best=null,min=10;for(const n of DATA.nodes){const p=mainPoint(n,r.width,r.height),d=Math.hypot(x-p.x,y-p.y);if(d<min){min=d;best=n}}mainState.hover=best;const box=document.getElementById('memberDetail');box.innerHTML=best?`<div class="label">Account detail</div><h3>${escapeHtml(best.name)}</h3><div class="club">${escapeHtml(best.club)}${best.subparty?' · '+escapeHtml(best.subparty):''}</div><div class="club">${escapeHtml(best.handle)}</div><dl><dt>Community</dt><dd>${escapeHtml(best.community)}</dd><dt>Incoming events</dt><dd>${best.in_weight.toLocaleString()}</dd><dt>Outgoing events</dt><dd>${best.out_weight.toLocaleString()}</dd></dl>`:'<div class="label">Account detail</div><div class="prompt">Hover a node to identify an account and highlight its direct ties.</div>';drawMain()}
-function renderMatrix(){const values=new Map(),rowTotals=new Map();for(const f of DATA.flows){const key=f.source+'|'+f.target;values.set(key,(values.get(key)||0)+f.count);rowTotals.set(f.source,(rowTotals.get(f.source)||0)+f.count)}const allEvents=DATA.flows.reduce((sum,f)=>sum+f.count,0),within=DATA.clubs.filter(c=>c!=='No historical label').reduce((sum,c)=>sum+(values.get(c+'|'+c)||0),0),max=Math.max(...values.values(),1);document.getElementById('withinShare').textContent=`${(100*within/allEvents).toFixed(1)}%`;document.getElementById('withinCount').textContent=`${within.toLocaleString()} of ${allEvents.toLocaleString()} observed events were between accounts with the same named historical club.`;let html='<table class="matrix"><thead><tr><th></th>'+DATA.clubs.map(c=>`<th><i class="swatch" style="background:${DATA.club_colors[c]}"></i>${escapeHtml(c)}</th>`).join('')+'</tr></thead><tbody>';for(const source of DATA.clubs){html+=`<tr><th class="rowhead"><i class="swatch" style="background:${DATA.club_colors[source]}"></i>${escapeHtml(source)}</th>`;for(const target of DATA.clubs){const count=values.get(source+'|'+target)||0,share=rowTotals.get(source)?count/rowTotals.get(source):0,intensity=Math.sqrt(count/max),background=count?`rgba(38,124,117,${.07+.65*intensity})`:'#f0f3f0',same=source===target&&source!=='No historical label';html+=`<td class="${same?'same':''}" title="${escapeHtml(source)} → ${escapeHtml(target)}: ${count.toLocaleString()} events (${(share*100).toFixed(1)}% of source row)" style="background:${background};color:${intensity>.64?'#fff':'#23373a'}">${count.toLocaleString()}<small>${(share*100).toFixed(1)}%</small></td>`}html+='</tr>'}document.getElementById('matrixContainer').innerHTML=html+'</tbody></table>'}
-function renderMainLegend(){const entries=mainState.color==='club'?CLUBS.map(name=>[name,CLUB_COLORS[name]]):DATA.communities.map(c=>[c.id,c.color]);document.getElementById('mainLegend').innerHTML=entries.map(([name,color])=>`<span class="legend-item"><i class="swatch" style="background:${color}"></i>${escapeHtml(name)}</span>`).join('')}
-function setColor(mode){mainState.color=mode;document.getElementById('partyMode').setAttribute('aria-pressed',String(mode==='club'));document.getElementById('communityMode').setAttribute('aria-pressed',String(mode==='community'));renderMainLegend();drawMain()}
-function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-const LEWICA_COLORS=['#c23983','#7355bf','#df8b38'];let lewicaHover=null;
-function lewicaPoint(node,w,h){const pad=22;return{x:pad+node.x*(w-pad*2),y:pad+node.y*(h-pad*2)}}
-function drawLewica(){const canvas=document.getElementById('lewicaGraph'),ctx=canvas.getContext('2d'),dpr=window.devicePixelRatio||1,r=canvas.getBoundingClientRect(),w=r.width,h=r.height,data=DATA.lewica_communities;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);const byId=new Map(data.nodes.map(n=>[n.id,n]));for(let i=0;i<data.groups.length;i++){const x=8+i*w/data.groups.length,y=9,bw=w/data.groups.length-8,bh=h-18;ctx.fillStyle=LEWICA_COLORS[i]+'0b';ctx.strokeStyle=LEWICA_COLORS[i]+'38';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(x,y,bw,bh,10);ctx.fill();ctx.stroke();ctx.fillStyle=LEWICA_COLORS[i];ctx.font='700 11px system-ui';ctx.textAlign='left';ctx.fillText(`${data.groups[i].id} · ${data.groups[i].size}`,x+9,y+17)}for(const e of data.edges){const a=lewicaPoint(byId.get(e.source),w,h),b=lewicaPoint(byId.get(e.target),w,h),focus=lewicaHover&&(e.source===lewicaHover.id||e.target===lewicaHover.id);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=focus?'rgba(42,53,64,.55)':'rgba(55,76,84,.07)';ctx.lineWidth=focus?Math.min(2.8,.7+Math.sqrt(e.weight)*.08):.42;ctx.stroke()}for(const n of data.nodes){const p=lewicaPoint(n,w,h),chosen=lewicaHover?.id===n.id,index=Number(n.community.slice(1))-1;ctx.beginPath();ctx.arc(p.x,p.y,chosen?5.8:3.6,0,Math.PI*2);ctx.fillStyle=LEWICA_COLORS[index];ctx.fill();if(chosen){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.font='650 11px system-ui';ctx.textAlign='left';ctx.fillStyle='#182a2d';ctx.fillText(n.name,p.x+8,p.y-7)}}}
-function lewicaPointer(event){const canvas=document.getElementById('lewicaGraph'),r=canvas.getBoundingClientRect(),x=event.clientX-r.left,y=event.clientY-r.top,data=DATA.lewica_communities;let best=null,min=12;for(const n of data.nodes){const p=lewicaPoint(n,r.width,r.height),dist=Math.hypot(x-p.x,y-p.y);if(dist<min){min=dist;best=n}}lewicaHover=best;document.getElementById('lewicaDetail').innerHTML=best?`<span class="label">${escapeHtml(best.community)}</span><b>${escapeHtml(best.name)}</b><small>${escapeHtml(best.handle)}</small>`:'<span class="label">Focused view</span><b>Three interaction groups</b><small>Hover a node to identify an account. Lines combine observed ties in both directions.</small>';drawLewica()}
-document.getElementById('partyMode').addEventListener('click',()=>setColor('club'));
-document.getElementById('communityMode').addEventListener('click',()=>setColor('community'));
-mainCanvas.addEventListener('pointermove',mainHover);
-mainCanvas.addEventListener('pointerleave',()=>{mainState.hover=null;mainHover({clientX:-100,clientY:-100})});
-document.getElementById('lewicaGraph').addEventListener('pointermove',lewicaPointer);
-document.getElementById('lewicaGraph').addEventListener('pointerleave',()=>{lewicaHover=null;lewicaPointer({clientX:-100,clientY:-100})});
-window.addEventListener('resize',()=>{drawMain();drawLewica()});
-document.getElementById('lewicaStats').innerHTML=DATA.lewica_communities.groups.map(g=>`<span>${g.id} · ${g.size} accounts</span>`).join('');
-const SUBPARTY_LABELS={'Sojusz Lewicy Demokratycznej':'SLD','Bezpartyjny':'nonpartisan','No historical subparty':'unlabeled'};
-document.getElementById('lewicaSubpartyCards').innerHTML=DATA.lewica_communities.groups.map(g=>{const parts=Object.entries(g.subparty_counts).sort((a,b)=>b[1]-a[1]);return `<article class="subparty-card"><strong>${g.id} · ${g.size} accounts</strong><span>${parts.map(([name,count])=>`${count} ${escapeHtml(SUBPARTY_LABELS[name]||name)}`).join(' · ')}</span></article>`}).join('');
-const episode=DATA.ardanowski_episode;document.getElementById('episodeCohort').textContent=`${episode.cohort.length} / 15`;document.getElementById('episodeMentions').textContent=episode.topic_mentions.toLocaleString();document.getElementById('episodeArdanowskiEdges').textContent=episode.native_ardanowski_events.toLocaleString();document.getElementById('episodeMentionPaths').innerHTML=episode.topic_mention_edges.map(e=>`<span>${escapeHtml(e.source)} → ${escapeHtml(e.target)} · ${e.count}</span>`).join('');const [before,afterVote,rumor]=episode.activity;document.getElementById('episodeActivity').textContent=`Within-club Zjednoczona Prawica interactions averaged ${before.events_per_day} per day before the Sejm vote, ${afterVote.events_per_day} after the vote but before exit reports, and ${rumor.events_per_day} during the reported breakaway window. Activity was already elevated before the November reports, so volume alone does not isolate the crisis.`;
-renderMainLegend();renderMatrix();drawMain();drawLewica();
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg', DAY=864e5;
+const css=name=>getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const COLOR={left:css('--left'),expelled:css('--expelled'),stayed:css('--stayed')};
+const INK=css('--deep'), NEUTRAL=css('--neutral'), LINE=css('--line');
+const parse=iso=>new Date(iso+'T00:00:00Z');
+const fmt=(iso,opts={day:'numeric',month:'short',year:'numeric'})=>parse(iso).toLocaleDateString('en-GB',{...opts,timeZone:'UTC'});
+const surname=name=>name.split(' ').pop();
+function el(tag,attrs={},parent,text){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(text!=null)n.textContent=text;if(parent)parent.append(n);return n}
+function html(tag,text,parent){const n=document.createElement(tag);if(text!=null)n.textContent=text;parent?.append(n);return n}
+function setup(id,height){const svg=$(id);svg.replaceChildren();const w=svg.parentElement.clientWidth-(svg.parentElement.classList.contains('panel')?parseFloat(getComputedStyle(svg.parentElement).paddingLeft)*2:0);svg.setAttribute('viewBox',`0 0 ${w} ${height}`);svg.style.height=height+'px';return[svg,w]}
+function tip(node,text){const t=$('tip');node.addEventListener('pointermove',e=>{t.textContent=typeof text==='function'?text():text;t.style.opacity=1;t.style.left=Math.max(8,Math.min(innerWidth-t.offsetWidth-8,e.clientX+14))+'px';t.style.top=Math.max(8,e.clientY-t.offsetHeight-12)+'px'});node.addEventListener('pointerleave',()=>t.style.opacity=0)}
+
+// Text that depends on the data
+const S=DATA.silence, last=DATA.alarm.at(-1), hits=last.silent.filter(r=>r.left).length;
+const longDate=iso=>fmt(iso,{day:'numeric',month:'long',year:'numeric'});
+$('gridText').textContent=`Every square is one retweet, in date order. The last bright one is from ${longDate(S.last_partner_retweet)}. The next ${S.after[1]} retweets, up to the day before the break, do not include a single partner.`;
+$('trioText').textContent=`Look where they sit: next to the square, not next to Gowin. Before the expulsions, you could pick ${DATA.expulsion.of} different groups of three from these 13 MPs. No other group stood further apart from the rest.`;
+$('silentText').textContent=`It goes both ways. Partners had retweeted these five ${S.received[0]} times up to that last November retweet. In the nine months after it: ${S.received[1]}.`;
+$('alarmText').textContent=`Plenty of MPs rarely share their allies. So I looked for every MP from a smaller party, in any camp, who was active but had stopped retweeting partners altogether. Just before the break there were ${last.silent.length}, out of ${last.checked}. Nine days later, ${hits} of those ${last.silent.length} walked out.`;
+
+// Every retweet by the five, as a wall of squares
+const WALL=DATA.timeline.filter(e=>parse(DATA.origin).getTime()+e[1]*DAY<parse('2021-08-10').getTime());
+function drawGrid(animate){const svg=$('grid'),w=svg.parentElement.clientWidth,size=w<600?7:11,gap=w<600?2:3,cols=Math.floor((w+gap)/(size+gap)),h=Math.ceil(WALL.length/cols)*(size+gap);
+ svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';const lastLit=WALL.findLastIndex(e=>e[2]);
+ const cells=WALL.map((e,i)=>{const x=i%cols*(size+gap),y=Math.floor(i/cols)*(size+gap),c=el('rect',{x,y,width:size,height:size,rx:2,class:'cell'+(e[2]?' lit':i>lastLit?' quiet':'')},svg);
+  tip(c,`${DATA.members[e[0]].name}, ${fmt(new Date(+parse(DATA.origin)+e[1]*DAY).toISOString().slice(0,10))}\nRetweeted ${e[2]?'a coalition partner':'their own party'}`);return c});
+ const ring=el('rect',{x:lastLit%cols*(size+gap)-3.5,y:Math.floor(lastLit/cols)*(size+gap)-3.5,width:size+7,height:size+7,rx:4,fill:'none',stroke:'#fff','stroke-width':2},svg);
+ if(!animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ cells.forEach(c=>c.style.opacity=0);ring.style.opacity=0;let done=0;const t0=performance.now();
+ requestAnimationFrame(function grow(now){const n=Math.min(cells.length,Math.floor(Math.max(0,now-t0)/2600*cells.length));for(;done<n;done++)cells[done].style.opacity=1;if(done>lastLit)ring.style.opacity=1;if(done<cells.length)requestAnimationFrame(grow)})}
+
+// Network
+let shown=0,raf=null,focus=new Set();
+const H=()=>innerWidth<=820?Math.max(220,Math.min(300,innerHeight*.34)):Math.max(340,Math.min(560,innerHeight*.66));
+const PAD=()=>innerWidth<=820?[44,24]:[70,44];
+// Pick a side for each label at the frame's final position, avoiding dots and earlier labels.
+function placeLabels(f,w,h,px,py){const P=f.nodes.map(p=>[px+(p[0]+1)/2*(w-px*2),py+(p[1]+1)/2*(h-py*2)]),hub=P.length-1;
+ const names=[...DATA.members.map(m=>surname(m.name)),'Government allies'],boxes=P.map(([x,y])=>[x-10,y-10,x+10,y+10]);
+ const over=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+ const out=[];for(const k of[hub,...P.keys()].filter((v,i,a)=>a.indexOf(v)===i)){const[x,y]=P[k],tw=names[k].length*7.4;let best=null;
+  for(const[dx,dy,anchor]of[[14,4.5,'start'],[-14,4.5,'end'],[0,-16,'middle'],[0,25,'middle'],[12,-11,'start'],[-12,-11,'end'],[12,20,'start'],[-12,20,'end']]){
+   const l=x+dx-(anchor==='end'?tw:anchor==='middle'?tw/2:0),b=[l,y+dy-12,l+tw,y+dy+3];
+   const cost=boxes.reduce((s,o,j)=>s+(j===k?0:over(b,o)),0)+(b[0]<0||b[2]>w?1e4:0)+(b[1]<0||b[3]>h?1e4:0);
+   if(!best||cost<best.cost-1)best={cost,dx,dy,anchor,b}}
+  out[k]=best;boxes.push(best.b)}return out}
+let pos=DATA.frames[0].nodes.map(n=>[...n]);
+function drawNet(i){const f=DATA.frames[i],[svg,w]=setup('net',H()),h=H(),[px,py]=PAD();
+ const X=p=>px+(p[0]+1)/2*(w-px*2),Y=p=>py+(p[1]+1)/2*(h-py*2),hub=DATA.members.length,place=placeLabels(f,w,h,px,py);
+ const line=(a,b,n,color)=>{const l=el('line',{x1:X(pos[a]),y1:Y(pos[a]),x2:X(pos[b]),y2:Y(pos[b]),stroke:color,'stroke-width':Math.min(9,.8+Math.sqrt(n)*.75),'stroke-opacity':.3,'stroke-linecap':'round'},svg)};
+ for(const[a,b,n]of f.ties)line(a,b,n,NEUTRAL);
+ f.partner.forEach((n,m)=>{if(n)line(m,hub,n,INK)});
+ const hx=X(pos[hub]),hy=Y(pos[hub]);el('rect',{x:hx-12,y:hy-12,width:24,height:24,rx:4,fill:INK,stroke:'#fff','stroke-width':2},svg);
+ DATA.members.forEach((m,k)=>{const on=f.nodes[k][2],lit=!focus.size||focus.has(m.handle),g=el('g',{opacity:on?(lit?1:.38):.18},svg),x=X(pos[k]),y=Y(pos[k]);
+  el('circle',{cx:x,cy:y,r:m.name.includes('Gowin')?12:8.5,fill:COLOR[m.outcome],stroke:'#fff','stroke-width':2},g);
+  el('text',{x:x+place[k].dx,y:y+place[k].dy,'text-anchor':place[k].anchor,class:'halo','font-weight':m.name.includes('Gowin')?700:500},g,surname(m.name));
+  el('circle',{cx:x,cy:y,r:18,fill:'transparent'},g);
+  const own=f.ties.reduce((s,t)=>s+(t[0]===k||t[1]===k?t[2]:0),0);
+  tip(g,`${m.name}\n${own} retweets exchanged inside the party\n${f.partner[k]} retweets of partners`)});
+ el('text',{x:hx+place[hub].dx,y:hy+place[hub].dy,'text-anchor':place[hub].anchor,class:'halo','font-weight':700},svg,'Government allies');
+ $('range').textContent=`Retweets from ${fmt(f.start)} to ${fmt(new Date(parse(f.end)-DAY).toISOString().slice(0,10))}`}
+function go(i){shown=i;const from=pos.map(p=>[...p]),to=DATA.frames[i].nodes,t0=performance.now(),ms=matchMedia('(prefers-reduced-motion: reduce)').matches?0:900;cancelAnimationFrame(raf);
+ (function step(now){const t=ms?Math.min(1,Math.max(0,now-t0)/ms):1,e=t*t*(3-2*t);pos=from.map((p,k)=>[p[0]+(to[k][0]-p[0])*e,p[1]+(to[k][1]-p[1])*e]);drawNet(i);if(t<1)raf=requestAnimationFrame(step)})(t0)}
+// Alarm backtest
+let month=DATA.alarm.length-1;
+function drawAlarm(){const h=270,[svg]=setup('alarm',h),w=svg.parentElement.clientWidth;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ const base=h-30,L=22,step=(w-L)/DATA.alarm.length,unit=(base-16)/8;
+ for(const v of[0,2,4,6,8]){el('line',{x1:L,x2:w,y1:base-v*unit,y2:base-v*unit,stroke:LINE},svg);el('text',{x:0,y:base-v*unit+4,class:'m'},svg,v)}
+ DATA.alarm.forEach((a,i)=>{const g=el('g',{class:'bar'+(i===month?' on':''),tabindex:0,role:'button','aria-label':`${fmt(a.end)}: ${a.silent.length} of ${a.checked} had gone quiet`},svg),x=L+i*step,bw=Math.min(24,step-4),bx=x+(step-bw)/2;
+  el('rect',{class:'hit',x,y:8,width:step,height:base-8,rx:4},g);
+  a.silent.forEach((r,k)=>el('rect',{x:bx,y:base-(k+1)*unit+2,width:bw,height:unit-2,rx:3,fill:r.left?COLOR.left:NEUTRAL},g));
+  if(i%(w<420?6:3)===1)el('text',{x:x+step/2,y:h-8,'text-anchor':'middle',class:'m'},svg,fmt(a.end,{month:'short',year:'2-digit'}));
+  const pick=()=>{month=i;drawAlarm();$('alarm').querySelectorAll('.bar')[i].focus()};g.onclick=pick;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}};
+  tip(g,`${fmt(a.end)}\n${a.silent.length} of ${a.checked} MPs had gone quiet`)});
+ const a=DATA.alarm[month];$('aTitle').textContent=`${a.silent.length} of ${a.checked} MPs had gone quiet`;$('aSub').textContent=`On ${fmt(a.end)}`;const list=$('aList');list.replaceChildren();
+ for(const r of a.silent){const li=html('li',r.name,list);html('small',`${r.party.replace(' Jarosława Gowina','')} · 0 of ${r.retweets} to partners · ${r.left?'walked out':'did not walk out'}`,li)}}
+
+// The map of parliament
+const PARTY={'Zjednoczona Prawica':['#f47a5f','United Right (government)'],'Koalicja Obywatelska':['#5aa2f2','Civic Coalition'],'Lewica':['#f07ab8','The Left'],'Koalicja Polska':['#e8b73a','Polish Coalition'],'Konfederacja':['#a58bf0','Confederation']};
+const num=n=>n.toLocaleString('en-GB'),pct=([a,b])=>100*a/b;
+const [EGO,PAL]=MAP.example,near=MAP.ties.filter(t=>t[0]===EGO||t[1]===EGO),nearIds=new Set(near.flatMap(t=>[t[0],t[1]]));
+const pair=near.find(t=>t[0]===PAL||t[1]===PAL),egoName=MAP.nodes[EGO][0],palName=MAP.nodes[PAL][0];
+const months='Between September 2019 and June 2020';
+$('pairText').textContent=`${months}, ${egoName} and ${palName} did that ${num(pair[2])} times. The more often it happens, the stronger the line.`;
+$('egoText').textContent=`In the same ten months, ${egoName} had contact with ${near.length} other MPs. This is one person’s political circle.`;
+$('allText').textContent=`${num(MAP.interactions)} interactions between ${num(MAP.nodes.length)} MPs.`;
+$('partyText').textContent=`We never told the map who belongs to which party. Yet when a computer sorts MPs into groups by their tweets alone, ${Math.round(pct(MAP.party_match))}% land in a group led by their own political camp.`;
+for(const[c,l]of Object.values(PARTY)){const s=html('span',null,$('swatches'));html('i',null,s).style.background=c;s.append(l)}
+for(const[k,l]of[['retweet','Retweets'],['quote','Quotes'],['reply','Replies']]){const p=pct(MAP.within_club[k]),row=html('div',null,$('bars'));row.className='row';html('b',l,row);const tr=html('div',null,row);tr.className='track';html('i',null,tr).style.width=p+'%';html('small',`${p.toFixed(0)}% stay within the MP’s own camp`,row)}
+$('foot').textContent=`The map covers interactions between ${fmt(MAP.start)} and ${fmt(MAP.end)}. Positions come from the interactions alone, so distances are approximate and party colours are added afterwards. MPs with no interactions are not shown.`;
+
+// Each scene: camera centre and zoom, then opacity of the pair, one MP's circle, everyone, and party colour
+const mid=[(MAP.nodes[EGO][2]+MAP.nodes[PAL][2])/2,(MAP.nodes[EGO][3]+MAP.nodes[PAL][3])/2],at=k=>[MAP.nodes[k][2],MAP.nodes[k][3]];
+const gapPair=Math.hypot(at(EGO)[0]-at(PAL)[0],at(EGO)[1]-at(PAL)[1]);
+const SCENES=[[0,0,1,0,0,.75,1],[...mid,Math.min(9,.62/gapPair),1,0,0,0],[...at(EGO),1.7,1,1,.0,0],[0,0,1,.0,0,1,0],[0,0,1,0,0,1,1]];
+let cam=[...SCENES[0]],mapRaf=null,scene=0;const cv=$('map'),cx=cv.getContext('2d');
+function drawMap(){const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+ cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,w,h);const small=w<=820,[x0,y0,z,p,ego,all,tint]=cam,R=(small?Math.min(w*.5,h*.31):Math.min(w*.36,h*.49))*z,ox=small?w/2:w*.67,oy=small?h*.33:h/2;
+ const X=n=>ox+(n[2]-x0)*R,Y=n=>oy+(n[3]-y0)*R,N=MAP.nodes,line=(t,a,lw)=>{cx.globalAlpha=a;cx.lineWidth=lw;cx.beginPath();cx.moveTo(X(N[t[0]]),Y(N[t[0]]));cx.lineTo(X(N[t[1]]),Y(N[t[1]]));cx.stroke()};
+ cx.lineCap='round';cx.strokeStyle='#dfeeea';
+ if(all>.01){for(const t of MAP.ties)line(t,all*Math.min(.3,.035+.012*Math.sqrt(t[2])),.5+Math.min(1,Math.sqrt(t[2])*.05))}
+ if(ego>.01)for(const t of near)line(t,ego*.5,.8+Math.sqrt(t[2])*.35);
+ if(p>.01){cx.strokeStyle='#d8ec87';line(pair,p*.95,2+Math.sqrt(pair[2])*.35)}
+ const r=(small?2.6:4)*(1+(Math.min(z,3)-1)*.45);
+ N.forEach((n,i)=>{const isPair=i===EGO||i===PAL,a=Math.max(all,isPair?p:0,nearIds.has(i)?ego:0);if(a<.02)return;const col=PARTY[n[1]]?.[0]||'#9fb3b2';
+  cx.beginPath();cx.arc(X(n),Y(n),isPair&&p>.3?r*1.5:r,0,7);cx.globalAlpha=a*(1-tint);cx.fillStyle='#eef4f2';cx.fill();cx.globalAlpha=a*tint;cx.fillStyle=col;cx.fill()});
+ if(p>.3&&all<.5){cx.globalAlpha=p;cx.fillStyle='#fff';cx.font='650 16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';const up=Y(N[EGO])<Y(N[PAL]);for(const[i,s]of[[EGO,up?-1:1],[PAL,up?1:-1]]){const x=X(N[i]),half=cx.measureText(N[i][0]).width/2;cx.textAlign='center';cx.fillText(N[i][0],Math.max(half+8,Math.min(w-half-8,x)),Y(N[i])+(s<0?-18:30))}}
+ cx.globalAlpha=1}
+function toScene(i){scene=i;const from=[...cam],to=SCENES[i],t0=performance.now(),ms=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1100;cancelAnimationFrame(mapRaf);
+ (function f(now){const t=ms?Math.min(1,Math.max(0,now-t0)/ms):1,e=t*t*(3-2*t);cam=from.map((v,k)=>k===2?v*Math.pow(to[k]/v,e):v+(to[k]-v)*e);drawMap();if(t<1)mapRaf=requestAnimationFrame(f)})(t0)}
+function hover(e){const b=cv.getBoundingClientRect(),w=b.width,h=b.height;if(cam[5]<.7||w<=820)return $('tip').style.opacity=0;const R=Math.min(w*.36,h*.49)*cam[2];let best=null,m=12;for(const n of MAP.nodes){const q=Math.hypot(e.clientX-b.left-(w*.67+(n[2]-cam[0])*R),e.clientY-b.top-(h/2+(n[3]-cam[1])*R));if(q<m){m=q;best=n}}
+ const t=$('tip');if(!best)return t.style.opacity=0;t.textContent=`${best[0]}\n${PARTY[best[1]]?.[1]||'No party label'}`;t.style.opacity=1;t.style.left=Math.min(innerWidth-t.offsetWidth-8,e.clientX+14)+'px';t.style.top=Math.max(8,e.clientY-50)+'px'}
+cv.addEventListener('pointermove',hover);cv.addEventListener('pointerleave',()=>$('tip').style.opacity=0);
+
+// Scrolling drives both networks
+const A=[...document.querySelectorAll('.a')],B=[...document.querySelectorAll('.b')];let activeA=A[0],activeB=null,wall=false;
+const current=(list,line)=>list.filter(s=>s.getBoundingClientRect().top<line).at(-1)||list[0];
+function onScroll(){const a=current(A,innerHeight*.55);if(a!==activeA){activeA=a;toScene(A.indexOf(a))}
+ const b=current(B,innerHeight*(innerWidth<=820?.8:.55));if(b!==activeB){activeB=b;focus=new Set(b.dataset.focus.split(' ').filter(Boolean));go(DATA.frames.findIndex(f=>f.end===b.dataset.end))}
+ if(!wall&&$('grid').getBoundingClientRect().top<innerHeight*.8){wall=true;drawGrid(true)}}
+let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;onScroll()})}},{passive:true});
+drawGrid(false);drawMap();drawNet(shown);drawAlarm();onScroll();
+let resize,width=innerWidth;addEventListener('resize',()=>{drawMap();if(innerWidth===width)return;width=innerWidth;clearTimeout(resize);resize=setTimeout(()=>{drawGrid(false);drawNet(shown);drawAlarm()},120)});
 </script>
 </body>
 </html>
