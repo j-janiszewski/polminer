@@ -75,14 +75,12 @@ with duckdb.connect("data/processed/polminer.duckdb", read_only=True) as db:
 
 The coalition result is a study of one break-up, made afterwards. It is not a prediction model.
 
-- The rule flags MPs with at least 10 retweets inside their club in 180 days and none of a partner party. Just before the break it flagged 7 of 48 MPs from smaller parties, and 5 of them left. Windows of 120 and 270 days give similar results.
-- Andrzej Gut-Mostowy was flagged but stayed with the government. Magdalena Sroka was already flagged in early 2020.
-- Hanna Gill-Piątek and Monika Pawłowska switched parties on their own and were never flagged beforehand.
+- It is not known how often MPs stop retweeting their partners and stay. Testing that needs a dated list of every MP who changed party, which this project does not have yet.
 - The three MPs expelled in February 2021 were the most separate of all 286 possible trios. The same test was weaker for the final break, where the real split ranked 6th of 126.
 - Only MPs with a matched account are covered, and party labels come from one undated list.
 
 ## Background
 
-Polminer began in 2020 as a student research project by Jan Janiszewski and Antoni Siemiński, mentored by Piotr Sobczyk and written in R. Jan Janiszewski rebuilt it in Python in 2026.
+Polminer originated in 2020 as an independent research project by Jan Janiszewski and Antoni Siemiński, developed with the mentorship and guidance of Piotr Sobczyk. The original implementation was written in R. Jan Janiszewski rebuilt it in Python in 2026.
 
 The code is public to read, but no open-source licence is granted.
