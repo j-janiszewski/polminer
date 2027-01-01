@@ -3,13 +3,12 @@
 from __future__ import annotations
 
 import math
-from collections import Counter
 from datetime import date, timedelta
 
 import duckdb
 import networkx as nx
 
-from polminer.splits import load_club_retweets, partner_counts, rank_split, silent_accounts, tie_weights
+from polminer.splits import load_club_retweets, partner_counts, rank_split, tie_weights
 
 PARTY = "Porozumienie Jarosława Gowina"
 LEFT, EXPELLED, STAYED = "left", "expelled", "stayed"
@@ -25,10 +24,8 @@ OUTCOMES = {
 ARCHIVE_START, STORY_END = date(2019, 9, 1), date(2022, 3, 1)
 FIRST_EXPULSION, BREAK = date(2021, 2, 5), date(2021, 8, 10)
 WINDOW = timedelta(days=180)
-MIN_RETWEETS = 10
 # First month start with a full window of data behind it.
 FIRST_FRAME = date(2020, 3, 1)
-INDEPENDENT = "bezpartyjny"
 HUB = "partners"
 
 
@@ -38,19 +35,6 @@ def month_starts(first: date, last: date) -> list[date]:
         months.append(first)
         first = date(first.year + first.month // 12, first.month % 12 + 1, 1)
     return months
-
-
-def smaller_party_members(accounts: dict[str, dict]) -> dict[str, str]:
-    """Members of every party except the largest one in each club; independents are skipped."""
-    sizes: Counter[tuple[str, str]] = Counter(
-        (a["club"], a["party"]) for a in accounts.values()
-        if a["club"] and a["party"] and a["party"].lower() != INDEPENDENT
-    )
-    largest = {club: max((n, p) for (c, p), n in sizes.items() if c == club)[1] for club, _ in sizes}
-    return {
-        account_id: a["party"] for account_id, a in accounts.items()
-        if (a["club"], a["party"]) in sizes and a["party"] != largest[a["club"]]
-    }
 
 
 def network_frames(retweets, members: list[str], leader: str) -> list[dict]:
@@ -140,20 +124,6 @@ def build_coalition(connection: duckdb.DuckDBPyConnection) -> dict:
     # The other direction: partners retweeting the five.
     received = [r.day for r in retweets if r.to_partner and r.target in leavers and r.day < BREAK]
 
-    parties = smaller_party_members(accounts)
-    alarm = []
-    for end in month_starts(FIRST_FRAME, BREAK):
-        counts = partner_counts(retweets, end - WINDOW, end)
-        checked, silent = silent_accounts(counts, parties, MIN_RETWEETS)
-        alarm.append({
-            "end": end.isoformat(),
-            "checked": len(checked),
-            "silent": sorted(
-                ({"name": accounts[a]["name"], "party": parties[a], "left": a in leavers,
-                  "retweets": counts[a][1]} for a in silent),
-                key=lambda row: (not row["left"], row["name"])),
-        })
-
     split = rank_split(tie_weights(retweets, members, FIRST_EXPULSION - WINDOW, FIRST_EXPULSION), expelled)
     return {
         "members": [{"name": accounts[m]["name"], "handle": accounts[m]["handle"], "outcome": outcome[m]}
@@ -169,6 +139,5 @@ def build_coalition(connection: duckdb.DuckDBPyConnection) -> dict:
             "after": [sum(r.to_partner for r in after), len(after)],
             "received": [sum(d <= last_partner_day for d in received), sum(d > last_partner_day for d in received)],
         },
-        "alarm": alarm,
         "expulsion": {"rank": split.rank, "of": len(split.scores)},
     }

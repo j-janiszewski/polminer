@@ -79,7 +79,4 @@ def test_page_figures(archive):
     matched, labelled = parliament["party_match"]
     assert matched / labelled > 0.95
 
-    coalition = build_coalition(archive)
-    assert coalition["silence"]["received"] == [45, 4]
-    latest = coalition["alarm"][-1]
-    assert (latest["checked"], len(latest["silent"]), sum(row["left"] for row in latest["silent"])) == (48, 7, 5)
+    assert build_coalition(archive)["silence"]["received"] == [45, 4]

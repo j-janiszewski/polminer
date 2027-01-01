@@ -7,7 +7,6 @@ from polminer.splits import (
     load_club_retweets,
     partner_counts,
     rank_split,
-    silent_accounts,
     tie_weights,
 )
 
@@ -34,13 +33,6 @@ def test_partner_counts_respect_the_window():
         retweet("a", "x", to_partner=True, day=END),
     ]
     assert partner_counts(events, START, END) == {"a": (1, 2)}
-
-
-def test_silence_needs_enough_activity():
-    counts = {"silent": (0, 10), "talks": (1, 50), "too_quiet": (0, 9)}
-    checked, silent = silent_accounts(counts, [*counts, "never_seen"], min_retweets=10)
-    assert checked == ["silent", "talks"]
-    assert silent == ["silent"]
 
 
 def test_tie_weights_combine_directions_and_ignore_outsiders():

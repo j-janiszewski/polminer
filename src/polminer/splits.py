@@ -69,18 +69,6 @@ def partner_counts(
     return {account: (partner, total) for account, (partner, total) in counts.items()}
 
 
-def silent_accounts(
-    counts: dict[str, tuple[int, int]], accounts: Collection[str], min_retweets: int = 10
-) -> tuple[list[str], list[str]]:
-    """Return ``(checked, silent)`` accounts.
-
-    An account is checked when it has at least ``min_retweets`` club retweets, and
-    silent when none of them goes to a partner.
-    """
-    checked = sorted(a for a in accounts if counts.get(a, (0, 0))[1] >= max(1, min_retweets))
-    return checked, [a for a in checked if counts[a][0] == 0]
-
-
 def tie_weights(
     retweets: Iterable[ClubRetweet], members: Collection[str], start: date, end: date
 ) -> dict[tuple[str, str], int]:

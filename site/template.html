@@ -33,9 +33,6 @@ section>.wrap>p{max-width:66ch;margin:0 0 14px}section>.wrap>p.note{margin-top:1
 svg{display:block;width:100%;overflow:visible}svg text{font-family:inherit;fill:var(--ink);font-size:13px}svg text.m{fill:var(--muted)}
 .halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 .note{color:var(--muted);font-size:14.5px;margin:14px 0 0;max-width:72ch}
-.alarm{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,1fr);gap:28px}
-.alarm h3{margin:0 0 4px;font-size:18px}.alarm ul{list-style:none;padding:0;margin:12px 0 0}
-.alarm li{padding:7px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}.alarm li small{display:block;color:var(--muted);font-size:13.5px}
 .bar{cursor:pointer}.bar .hit{fill:transparent}.bar:hover .hit,.bar.on .hit{fill:#172a2d12}.bar:focus-visible{outline:none}.bar:focus-visible .hit{stroke:#7fb1f0;stroke-width:3}
 details{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;font-weight:650}
 #tip{position:fixed;pointer-events:none;background:var(--deep);color:#fff;border-radius:7px;padding:7px 11px;font-size:13.5px;line-height:1.4;max-width:250px;opacity:0;z-index:5;white-space:pre-line}
@@ -57,7 +54,7 @@ a{color:#145e9e}footer{margin-top:72px;border-top:1px solid var(--line);padding:
 .story{display:block;width:100%}.stage{top:0;height:auto;z-index:2;background:var(--paper);padding:8px 10px;border-bottom:1px solid var(--line)}
 .stage .panel{padding:10px 12px}.stage .legend{font-size:12px;gap:2px 12px}#range{font-size:12.5px}
 .step{min-height:78vh;padding:0 20px;justify-content:flex-start;padding-top:8vh}
-.alarm,.bars,.made,.about{grid-template-columns:1fr}.panel{padding:14px}section{padding-top:50px}}
+.bars,.made,.about{grid-template-columns:1fr}.panel{padding:14px}section{padding-top:50px}}
 
 /* Opening: the map stays put while the text scrolls over it */
 .map{position:relative}.map canvas{position:sticky;top:0;display:block;width:100%;height:100vh;height:100svh}
@@ -76,7 +73,7 @@ a{color:#145e9e}footer{margin-top:72px;border-top:1px solid var(--line);padding:
 .made{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:26px}.made b{display:block;font-size:19px;margin-bottom:4px}.made p{margin:0;font-size:16px;color:var(--muted)}.made div{border-top:3px solid var(--deep);padding-top:12px}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px}.about h2{grid-column:1/-1;margin:0}.about p{margin:0 0 10px}
 .button{display:inline-block;background:var(--deep);color:#fff;text-decoration:none;font-weight:650;border-radius:8px;padding:12px 18px;margin-top:8px}
-@media(max-width:820px){.alarm,.bars,.about{grid-template-columns:1fr}.made{grid-template-columns:1fr 1fr}
+@media(max-width:820px){.bars,.about{grid-template-columns:1fr}.made{grid-template-columns:1fr 1fr}
 .a{justify-content:flex-end;padding-bottom:5vh}.a:last-child{padding-bottom:5vh}.a>*{max-width:none}.a h2{max-width:none;margin-bottom:8px}.a p{font-size:16.5px;margin-bottom:8px}
 .a .card{background:#123338e6;border:1px solid #35555a;border-radius:12px;padding:16px}.bars div.row{grid-template-columns:78px 1fr}}
 </style>
@@ -124,11 +121,9 @@ a{color:#145e9e}footer{margin-top:72px;border-top:1px solid var(--line);padding:
 </div></div>
 
 <section><div class="wrap">
-<h2>Coincidence? I&nbsp;checked everyone&nbsp;else</h2>
-<p id="alarmText"></p>
-<div class="panel alarm"><div><div class="legend"><span><i class="sq" style="background:var(--left)"></i>Went quiet, later walked out</span><span><i class="sq" style="background:var(--neutral)"></i>Went quiet, did not</span></div><svg id="alarm" role="group" aria-label="MPs who had gone quiet, by month"></svg></div><div aria-live="polite"><h3 id="aTitle"></h3><div class="note" id="aSub" style="margin:0"></div><ul id="aList"></ul></div></div>
-<p class="note">Select a month to see the names. “Quiet” means at least 10 retweets inside their own parliamentary club in 180 days, and none of a partner party. Each club’s largest party is left out.</p>
-<p style="margin-top:18px"><strong>It is a clue, not a crystal ball.</strong> This is one break-up, studied afterwards. One MP who looked just as quiet stayed with the government, and two who switched parties on their own gave no such sign.</p>
+<h2>Small signals add&nbsp;up</h2>
+<p>A single retweet says very little. Put together, they showed a coalition drifting apart months before it was official.</p>
+<p>This is one case, seen in hindsight. There may have been other signs too, outside our data, that people who follow politics closely could have picked up on.</p>
 <details><summary>Sources for the political events</summary><p class="note">
 <a href="https://www.bankier.pl/wiadomosc/Gowin-podaje-sie-do-dymisji-Wicepremierem-Jadwiga-Emilewicz-7857074.html">Gowin resigns, Emilewicz takes over (April 2020)</a> ·
 <a href="https://www.gazetaprawna.pl/wiadomosci/artykuly/1491902,jadwiga-emilewicz-opuszcza-porozumienie-wywiad.html">Emilewicz leaves the party (September 2020)</a> ·
@@ -146,7 +141,7 @@ a{color:#145e9e}footer{margin-top:72px;border-top:1px solid var(--line);padding:
 
 <section><div class="wrap about">
 <h2>About</h2>
-<div><p>Polminer began in 2020 as a student research project by Jan Janiszewski and Antoni Siemiński, mentored by Piotr Sobczyk. The original was written in R.</p></div>
+<div><p>Polminer originated in 2020 as an independent research project by Jan Janiszewski and Antoni Siemiński, developed with the mentorship and guidance of Piotr Sobczyk. The original implementation was written in R.</p></div>
 <div><p>In 2026 Jan Janiszewski rebuilt it in Python, with a new data pipeline, new analysis and this page.</p><a class="button" href="https://github.com/j-janiszewski/polminer">See the code on GitHub</a></div>
 </div></section>
 </main>
@@ -167,12 +162,11 @@ function setup(id,height){const svg=$(id);svg.replaceChildren();const w=svg.pare
 function tip(node,text){const t=$('tip');node.addEventListener('pointermove',e=>{t.textContent=typeof text==='function'?text():text;t.style.opacity=1;t.style.left=Math.max(8,Math.min(innerWidth-t.offsetWidth-8,e.clientX+14))+'px';t.style.top=Math.max(8,e.clientY-t.offsetHeight-12)+'px'});node.addEventListener('pointerleave',()=>t.style.opacity=0)}
 
 // Text that depends on the data
-const S=DATA.silence, last=DATA.alarm.at(-1), hits=last.silent.filter(r=>r.left).length;
+const S=DATA.silence;
 const longDate=iso=>fmt(iso,{day:'numeric',month:'long',year:'numeric'});
 $('gridText').textContent=`Every square is one retweet, in date order. The last bright one is from ${longDate(S.last_partner_retweet)}. The next ${S.after[1]} retweets, up to the day before the break, do not include a single partner.`;
 $('trioText').textContent=`Look where they sit: next to the square, not next to Gowin. Before the expulsions, you could pick ${DATA.expulsion.of} different groups of three from these 13 MPs. No other group stood further apart from the rest.`;
 $('silentText').textContent=`It goes both ways. Partners had retweeted these five ${S.received[0]} times up to that last November retweet. In the nine months after it: ${S.received[1]}.`;
-$('alarmText').textContent=`Plenty of MPs rarely share their allies. So I looked for every MP from a smaller party, in any camp, who was active but had stopped retweeting partners altogether. Just before the break there were ${last.silent.length}, out of ${last.checked}. Nine days later, ${hits} of those ${last.silent.length} walked out.`;
 
 // Every retweet by the five, as a wall of squares
 const WALL=DATA.timeline.filter(e=>parse(DATA.origin).getTime()+e[1]*DAY<parse('2021-08-10').getTime());
@@ -216,20 +210,6 @@ function drawNet(i){const f=DATA.frames[i],[svg,w]=setup('net',H()),h=H(),[px,py
  $('range').textContent=`Retweets from ${fmt(f.start)} to ${fmt(new Date(parse(f.end)-DAY).toISOString().slice(0,10))}`}
 function go(i){shown=i;const from=pos.map(p=>[...p]),to=DATA.frames[i].nodes,t0=performance.now(),ms=matchMedia('(prefers-reduced-motion: reduce)').matches?0:900;cancelAnimationFrame(raf);
  (function step(now){const t=ms?Math.min(1,Math.max(0,now-t0)/ms):1,e=t*t*(3-2*t);pos=from.map((p,k)=>[p[0]+(to[k][0]-p[0])*e,p[1]+(to[k][1]-p[1])*e]);drawNet(i);if(t<1)raf=requestAnimationFrame(step)})(t0)}
-// Alarm backtest
-let month=DATA.alarm.length-1;
-function drawAlarm(){const h=270,[svg]=setup('alarm',h),w=svg.parentElement.clientWidth;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
- const base=h-30,L=22,step=(w-L)/DATA.alarm.length,unit=(base-16)/8;
- for(const v of[0,2,4,6,8]){el('line',{x1:L,x2:w,y1:base-v*unit,y2:base-v*unit,stroke:LINE},svg);el('text',{x:0,y:base-v*unit+4,class:'m'},svg,v)}
- DATA.alarm.forEach((a,i)=>{const g=el('g',{class:'bar'+(i===month?' on':''),tabindex:0,role:'button','aria-label':`${fmt(a.end)}: ${a.silent.length} of ${a.checked} had gone quiet`},svg),x=L+i*step,bw=Math.min(24,step-4),bx=x+(step-bw)/2;
-  el('rect',{class:'hit',x,y:8,width:step,height:base-8,rx:4},g);
-  a.silent.forEach((r,k)=>el('rect',{x:bx,y:base-(k+1)*unit+2,width:bw,height:unit-2,rx:3,fill:r.left?COLOR.left:NEUTRAL},g));
-  if(i%(w<420?6:3)===1)el('text',{x:x+step/2,y:h-8,'text-anchor':'middle',class:'m'},svg,fmt(a.end,{month:'short',year:'2-digit'}));
-  const pick=()=>{month=i;drawAlarm();$('alarm').querySelectorAll('.bar')[i].focus()};g.onclick=pick;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}};
-  tip(g,`${fmt(a.end)}\n${a.silent.length} of ${a.checked} MPs had gone quiet`)});
- const a=DATA.alarm[month];$('aTitle').textContent=`${a.silent.length} of ${a.checked} MPs had gone quiet`;$('aSub').textContent=`On ${fmt(a.end)}`;const list=$('aList');list.replaceChildren();
- for(const r of a.silent){const li=html('li',r.name,list);html('small',`${r.party.replace(' Jarosława Gowina','')} · 0 of ${r.retweets} to partners · ${r.left?'walked out':'did not walk out'}`,li)}}
-
 // The map of parliament
 const PARTY={'Zjednoczona Prawica':['#f47a5f','United Right (government)'],'Koalicja Obywatelska':['#5aa2f2','Civic Coalition'],'Lewica':['#f07ab8','The Left'],'Koalicja Polska':['#e8b73a','Polish Coalition'],'Konfederacja':['#a58bf0','Confederation']};
 const num=n=>n.toLocaleString('en-GB'),pct=([a,b])=>100*a/b;
@@ -274,8 +254,8 @@ function onScroll(){const a=current(A,innerHeight*.55);if(a!==activeA){activeA=a
  const b=current(B,innerHeight*(innerWidth<=820?.8:.55));if(b!==activeB){activeB=b;focus=new Set(b.dataset.focus.split(' ').filter(Boolean));go(DATA.frames.findIndex(f=>f.end===b.dataset.end))}
  if(!wall&&$('grid').getBoundingClientRect().top<innerHeight*.8){wall=true;drawGrid(true)}}
 let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;onScroll()})}},{passive:true});
-drawGrid(false);drawMap();drawNet(shown);drawAlarm();onScroll();
-let resize,width=innerWidth;addEventListener('resize',()=>{drawMap();if(innerWidth===width)return;width=innerWidth;clearTimeout(resize);resize=setTimeout(()=>{drawGrid(false);drawNet(shown);drawAlarm()},120)});
+drawGrid(false);drawMap();drawNet(shown);onScroll();
+let resize,width=innerWidth;addEventListener('resize',()=>{drawMap();if(innerWidth===width)return;width=innerWidth;clearTimeout(resize);resize=setTimeout(()=>{drawGrid(false);drawNet(shown)},120)});
 </script>
 </body>
 </html>
